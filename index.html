@@ -11,6 +11,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="¿Qué eneatipo eres?">
   <meta property="og:description" content="Responde 36 preguntas y descubre tu eneatipo, tus fortalezas y tu desafío de crecimiento.">
+  <link rel="alternate" hreflang="es" href="https://franciscocastrobusiness.github.io/test-eneagrama/">
+  <link rel="alternate" hreflang="en" href="https://franciscocastrobusiness.github.io/test-eneagrama/en/">
+  <script>
+    /* Primera visita con el navegador en otro idioma: abre la versión en inglés. Si la persona ya eligió idioma, se respeta. */
+    (function () {
+      try {
+        if (location.protocol !== 'https:' || /claude/.test(location.hostname)) return;
+        if (localStorage.getItem('test_eneagrama_idioma') || /^es/i.test(navigator.language || 'es')) return;
+        location.replace('en/' + location.search + location.hash);
+      } catch (e) { /* sin almacenamiento: se queda en español */ }
+    })();
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b84a24'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%23fdf7ef' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23fdf7ef'/%3E%3C/svg%3E">
   <meta name="claude:search" content="Test individual del Eneagrama en español. La persona responde 36 preguntas en dos fases y ve su eneatipo, ala y tríada, tres fortalezas, un desafío, una tarjeta para compartir en redes y su mapa de crecimiento y estrés. Puede exportar su perfil para el mapa de su equipo.">
   <style>
@@ -258,6 +270,10 @@
     }
 
     /* Brass diamond ornamental divider */
+    .lang-switch { display: inline-flex; border: 1.5px solid var(--primary); border-radius: var(--rounded-full); overflow: hidden; letter-spacing: 0.05em; }
+    .lang-switch[hidden] { display: none; }
+    .lang-switch > * { min-width: 48px; padding: var(--space-sm) var(--space-md); text-align: center; color: var(--primary); text-decoration: none; }
+    .lang-switch [aria-current] { background: var(--primary); color: var(--on-primary); }
     .ornament-rule {
       display: flex;
       align-items: center;
@@ -999,7 +1015,7 @@
       }
     }
 
-    #nav-compatibility, button[onclick*="sendActiveTypeToCompatibility"], button[onclick*="quickAddTypeToTeam"] { display: none !important; }
+    #nav-compatibility, button[onclick*="loadPresetTeam"], button[onclick*="sendActiveTypeToCompatibility"], button[onclick*="quickAddTypeToTeam"] { display: none !important; }
     /* Resultado personal */
     #own-result, #full-report { display: grid; gap: var(--space-lg); }
     #own-result[hidden], #full-report[hidden], #own-result [hidden], #btn-back-own[hidden] { display: none; }
@@ -1088,6 +1104,7 @@
       <div class="kicker-row">
         <span>Psicología del Carácter · Autoconocimiento Aplicado</span>
         <span>Gratis · Sin Registro</span>
+        <span class="lang-switch" id="lang-switch" role="group" aria-label="Idioma" hidden><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English" onclick="setLang('en')">EN</a></span>
       </div>
       <h1 class="title">TEST_<em>ENEAGRAMA</em>: tu diagnóstico personal</h1>
       <p class="hero-lead">
@@ -2297,7 +2314,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
           <div><span class="own-num" style="background:var(--tertiary);">${g.num}</span><h4 style="margin-top:var(--space-sm);">En crecimiento, hacia ${g.name.replace(/^El /, `el `)}</h4><p>${t.growthDesc}</p></div>
         </div>
         <div class="own-maps">
-          ${[[`descentramiento`, DESCENTRAMIENTO_IMG, `Tu descentramiento`, s.num], [`integracion`, INTEGRACION_IMG, `Tu integración`, g.num]].map(([k, src, label, to]) => `<button type="button" onclick="openMap('${k}', ${t.num})"><img src="${src[t.num]}" alt="${mapAlt(k, t.num)}">${label}, del ${t.num} al ${to}. Toca para ampliar.</button>`).join(``)}
+          ${[[`descentramiento`, DESCENTRAMIENTO_IMG, `Tu descentramiento`, s.num], [`integracion`, INTEGRACION_IMG, `Tu integración`, g.num]].filter(([, src]) => src[t.num]).map(([k, src, label, to]) => `<button type="button" onclick="openMap('${k}', ${t.num})"><img src="${src[t.num]}" alt="${mapAlt(k, t.num)}">${label}, del ${t.num} al ${to}. Toca para ampliar.</button>`).join(``)}
         </div>
         <p class="own-tip"><strong>Para hoy:</strong> ${p.consejo}</p>`;
       document.getElementById(`btn-share-card`).hidden = !canShareFile(new File([new Blob([`x`])], `x.png`, { type: `image/png` }));
@@ -2369,6 +2386,9 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
 
     const LS_KEY = `test_eneagrama_estado_v1`;
+    const LANG_KEY = `test_eneagrama_idioma`;
+    // Recuerda el idioma elegido. Las respuestas se comparten entre los dos idiomas, porque viven en el mismo sitio.
+    function setLang(code) { try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* almacenamiento no disponible */ } }
     async function persistState() {
       try { localStorage.setItem(LS_KEY, JSON.stringify(appState)); } catch (e) { /* almacenamiento no disponible */ }
       try {
@@ -2410,6 +2430,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       }
 
       document.getElementById(`btn-sample`).hidden = Boolean(PUBLIC_URL);
+      document.getElementById(`lang-switch`).hidden = !PUBLIC_URL;
       renderContact();
       renderAll();
 
@@ -3168,8 +3189,8 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
             <div class="inline-warning" style="display:grid; gap:var(--space-xs);">
               <span>Empate técnico en Fase 1. ¿Qué emoción de fondo sientes más central en tu vida?</span>
               <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm ${p1.dominant === topA ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topA}')">${TRIADS[topA].coreEmotion.split(`y`)[0].trim()} (${TRIADS[topA].name.split(`(`)[0].trim()})</button>
-                <button type="button" class="btn btn-sm ${p1.dominant === topB ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topB}')">${TRIADS[topB].coreEmotion.split(`y`)[0].trim()} (${TRIADS[topB].name.split(`(`)[0].trim()})</button>
+                <button type="button" class="btn btn-sm ${p1.dominant === topA ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topA}')">${TRIADS[topA].coreEmotion.split(` y `)[0].trim()} (${TRIADS[topA].name.split(`(`)[0].trim()})</button>
+                <button type="button" class="btn btn-sm ${p1.dominant === topB ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topB}')">${TRIADS[topB].coreEmotion.split(` y `)[0].trim()} (${TRIADS[topB].name.split(`(`)[0].trim()})</button>
               </div>
             </div>
           `;
