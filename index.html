@@ -13,13 +13,18 @@
   <meta property="og:description" content="Responde 36 preguntas y descubre tu eneatipo, tus fortalezas y tu desafío de crecimiento.">
   <link rel="alternate" hreflang="es" href="https://franciscocastrobusiness.github.io/test-eneagrama/">
   <link rel="alternate" hreflang="en" href="https://franciscocastrobusiness.github.io/test-eneagrama/en/">
+  <link rel="alternate" hreflang="fr" href="https://franciscocastrobusiness.github.io/test-eneagrama/fr/">
+  <link rel="alternate" hreflang="de" href="https://franciscocastrobusiness.github.io/test-eneagrama/de/">
+  <link rel="alternate" hreflang="ru" href="https://franciscocastrobusiness.github.io/test-eneagrama/ru/">
+  <link rel="alternate" hreflang="zh" href="https://franciscocastrobusiness.github.io/test-eneagrama/zh/">
   <script>
-    /* Primera visita con el navegador en otro idioma: abre la versión en inglés. Si la persona ya eligió idioma, se respeta. */
+    /* Primera visita: abre el idioma del navegador (español, francés, alemán, ruso, chino o, para los demás, inglés). Si la persona ya eligió idioma, se respeta. */
     (function () {
       try {
         if (location.protocol !== 'https:' || /claude/.test(location.hostname)) return;
-        if (localStorage.getItem('test_eneagrama_idioma') || /^es/i.test(navigator.language || 'es')) return;
-        location.replace('en/' + location.search + location.hash);
+        var nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        var lang = localStorage.getItem('test_eneagrama_idioma') || (/^(es|fr|de|ru|zh)$/.test(nav) ? nav : 'en');
+        if (/^(en|fr|de|ru|zh)$/.test(lang)) location.replace(lang + '/' + location.search + location.hash);
       } catch (e) { /* sin almacenamiento: se queda en español */ }
     })();
   </script>
@@ -272,7 +277,7 @@
     /* Brass diamond ornamental divider */
     .lang-switch { display: inline-flex; border: 1.5px solid var(--primary); border-radius: var(--rounded-full); overflow: hidden; letter-spacing: 0.05em; }
     .lang-switch[hidden] { display: none; }
-    .lang-switch > * { min-width: 48px; padding: var(--space-sm) var(--space-md); text-align: center; color: var(--primary); text-decoration: none; }
+    .lang-switch > * { min-width: 44px; padding: var(--space-sm); text-align: center; color: var(--primary); text-decoration: none; }
     .lang-switch [aria-current] { background: var(--primary); color: var(--on-primary); }
     .ornament-rule {
       display: flex;
@@ -1047,6 +1052,7 @@
     .own-you { display: flex; align-items: center; gap: var(--space-sm); color: var(--on-surface-variant); font-size: 1.5rem; }
     .own-you .own-num { width: 84px; height: 84px; font-size: 2.6rem; background: var(--on-surface); }
     .own-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+    :lang(zh) em { font-style: normal; }
     .own-cards { outline: none; scroll-margin-top: var(--space-md); }
     .own-cards-lead { margin: 0 0 var(--space-lg); }
     .own-card { --side: var(--error); border: 2px solid var(--side); border-radius: var(--rounded-lg); padding: var(--space-md); background: var(--background); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
@@ -1108,7 +1114,7 @@
       <div class="kicker-row">
         <span>Psicología del Carácter · Autoconocimiento Aplicado</span>
         <span>Gratis · Sin Registro</span>
-        <span class="lang-switch" id="lang-switch" role="group" aria-label="Idioma" hidden><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English" onclick="setLang('en')">EN</a></span>
+        <span class="lang-switch" id="lang-switch" role="group" aria-label="Idioma" hidden><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English" onclick="setLang('en')">EN</a><a href="fr/" hreflang="fr" lang="fr" aria-label="Français" onclick="setLang('fr')">FR</a><a href="de/" hreflang="de" lang="de" aria-label="Deutsch" onclick="setLang('de')">DE</a><a href="ru/" hreflang="ru" lang="ru" aria-label="Русский" onclick="setLang('ru')">RU</a><a href="zh/" hreflang="zh" lang="zh" aria-label="中文" onclick="setLang('zh')">中文</a></span>
       </div>
       <h1 class="title">TEST_<em>ENEAGRAMA</em>: tu diagnóstico personal</h1>
       <p class="hero-lead">
@@ -2248,8 +2254,10 @@
     function setShareFormat(f) { shareFormat = f; say(`share-msg`, ``); drawShareCard(); }
 
     function wrapText(ctx, text, maxW) {
+      // El chino no separa las palabras con espacios: se corta por carácter, sin dejar la puntuación al inicio de una línea.
+      const cjk = /[\u4e00-\u9fff]/.test(text), gap = cjk ? `` : ` `;
       const lines = []; let line = ``;
-      text.split(` `).forEach(w => { const next = line ? `${line} ${w}` : w; if (line && ctx.measureText(next).width > maxW) { lines.push(line); line = w; } else line = next; });
+      (cjk ? text.match(/(?:[\w%.]+|[\s\S])[，。、：；！？”）]*/g) : text.split(` `)).forEach(w => { const next = line ? `${line}${gap}${w}` : w; if (line && ctx.measureText(next).width > maxW) { lines.push(line); line = w; } else line = next; });
       lines.push(line); return lines;
     }
     async function drawShareCard() {

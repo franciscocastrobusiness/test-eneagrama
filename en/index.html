@@ -13,6 +13,10 @@
   <meta property="og:description" content="Answer 36 questions and discover your Enneagram type, your strengths and your growth challenge.">
   <link rel="alternate" hreflang="es" href="https://franciscocastrobusiness.github.io/test-eneagrama/">
   <link rel="alternate" hreflang="en" href="https://franciscocastrobusiness.github.io/test-eneagrama/en/">
+  <link rel="alternate" hreflang="fr" href="https://franciscocastrobusiness.github.io/test-eneagrama/fr/">
+  <link rel="alternate" hreflang="de" href="https://franciscocastrobusiness.github.io/test-eneagrama/de/">
+  <link rel="alternate" hreflang="ru" href="https://franciscocastrobusiness.github.io/test-eneagrama/ru/">
+  <link rel="alternate" hreflang="zh" href="https://franciscocastrobusiness.github.io/test-eneagrama/zh/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b84a24'/%3E%3Ccircle cx='50' cy='50' r='28' fill='none' stroke='%23fdf7ef' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23fdf7ef'/%3E%3C/svg%3E">
   <meta name="claude:search" content="Individual Enneagram test in English. The person answers 36 questions in two phases and sees their type, wing and triad, three strengths, a challenge, a card to share on social media and their growth and stress map. They can export their profile for their team map.">
   <style>
@@ -262,7 +266,7 @@
     /* Brass diamond ornamental divider */
     .lang-switch { display: inline-flex; border: 1.5px solid var(--primary); border-radius: var(--rounded-full); overflow: hidden; letter-spacing: 0.05em; }
     .lang-switch[hidden] { display: none; }
-    .lang-switch > * { min-width: 48px; padding: var(--space-sm) var(--space-md); text-align: center; color: var(--primary); text-decoration: none; }
+    .lang-switch > * { min-width: 44px; padding: var(--space-sm); text-align: center; color: var(--primary); text-decoration: none; }
     .lang-switch [aria-current] { background: var(--primary); color: var(--on-primary); }
     .ornament-rule {
       display: flex;
@@ -1037,6 +1041,7 @@
     .own-you { display: flex; align-items: center; gap: var(--space-sm); color: var(--on-surface-variant); font-size: 1.5rem; }
     .own-you .own-num { width: 84px; height: 84px; font-size: 2.6rem; background: var(--on-surface); }
     .own-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+    :lang(zh) em { font-style: normal; }
     .own-cards { outline: none; scroll-margin-top: var(--space-md); }
     .own-cards-lead { margin: 0 0 var(--space-lg); }
     .own-card { --side: var(--error); border: 2px solid var(--side); border-radius: var(--rounded-lg); padding: var(--space-md); background: var(--background); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
@@ -1098,7 +1103,7 @@
       <div class="kicker-row">
         <span>Psychology of Character · Applied Self-Knowledge</span>
         <span>Free · No Sign-Up</span>
-        <span class="lang-switch" id="lang-switch" role="group" aria-label="Language" hidden><a href="../" hreflang="es" lang="es" aria-label="Español" onclick="setLang('es')">ES</a><span aria-current="true">EN</span></span>
+        <span class="lang-switch" id="lang-switch" role="group" aria-label="Language" hidden><a href="../" hreflang="es" lang="es" aria-label="Español" onclick="setLang('es')">ES</a><span aria-current="true">EN</span><a href="../fr/" hreflang="fr" lang="fr" aria-label="Français" onclick="setLang('fr')">FR</a><a href="../de/" hreflang="de" lang="de" aria-label="Deutsch" onclick="setLang('de')">DE</a><a href="../ru/" hreflang="ru" lang="ru" aria-label="Русский" onclick="setLang('ru')">RU</a><a href="../zh/" hreflang="zh" lang="zh" aria-label="中文" onclick="setLang('zh')">中文</a></span>
       </div>
       <h1 class="title"><em>ENNEAGRAM</em> TEST: your personal profile</h1>
       <p class="hero-lead">
@@ -2238,8 +2243,10 @@
     function setShareFormat(f) { shareFormat = f; say(`share-msg`, ``); drawShareCard(); }
 
     function wrapText(ctx, text, maxW) {
+      // El chino no separa las palabras con espacios: se corta por carácter, sin dejar la puntuación al inicio de una línea.
+      const cjk = /[\u4e00-\u9fff]/.test(text), gap = cjk ? `` : ` `;
       const lines = []; let line = ``;
-      text.split(` `).forEach(w => { const next = line ? `${line} ${w}` : w; if (line && ctx.measureText(next).width > maxW) { lines.push(line); line = w; } else line = next; });
+      (cjk ? text.match(/(?:[\w%.]+|[\s\S])[，。、：；！？”）]*/g) : text.split(` `)).forEach(w => { const next = line ? `${line}${gap}${w}` : w; if (line && ctx.measureText(next).width > maxW) { lines.push(line); line = w; } else line = next; });
       lines.push(line); return lines;
     }
     async function drawShareCard() {
