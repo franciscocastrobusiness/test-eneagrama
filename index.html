@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="terracotta">
   <title>TEST_ENEAGRAMA — Tu diagnóstico personal del Eneagrama</title>
@@ -14,7 +15,7 @@
   <meta name="claude:search" content="Test individual del Eneagrama en español. La persona responde 36 preguntas en dos fases y ve su eneatipo, ala y tríada, tres fortalezas, un desafío, una tarjeta para compartir en redes y su mapa de crecimiento y estrés. Puede exportar su perfil para el mapa de su equipo.">
   <style>
     :root {
-      color-scheme: light;
+      color-scheme: light dark;
 
       /* Page and surfaces — Terracotta (Sunlit Plaster and Courtyard Shade) */
       --background: #f9f3eb;
@@ -108,6 +109,51 @@
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
+    }
+
+    /* Teléfonos en modo oscuro: colores propios, para que el navegador no oscurezca los claros a su manera */
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --background: #12161c;
+        --surface-container-low: #1c222b;
+        --surface-container: #262e39;
+        --surface-container-high: #35404e;
+        --on-surface: #f5f7fa;
+        --on-surface-variant: #cbd3dd;
+        --outline: #8996a6;
+        --outline-variant: #3b4655;
+        --primary-border: #b98255;
+        --tertiary-border: #3f7f70;
+        --secondary-border: #8a7340;
+        --btn-secondary-border: #6b798a;
+        --primary: #ffb27a;
+        --on-primary: #2a1400;
+        --primary-container: #33261c;
+        --on-primary-container: #ffd3b0;
+        --primary-soft: #4a3322;
+        --secondary: #f0c869;
+        --secondary-container: #332b18;
+        --on-secondary-container: #ffe2a0;
+        --tertiary: #6fd6bb;
+        --tertiary-container: #16332d;
+        --on-tertiary-container: #b5f0df;
+        --error: #ff9d96;
+        --on-error: #3a0a08;
+        --error-container: #3c1f1f;
+        --on-error-container: #ffd0cc;
+        --positive: #6fd6bb;
+        --warning: #f0c869;
+        --focus: #ffb27a;
+        --data-1: #ffb27a;
+        --data-2: #6fd6bb;
+        --data-3: #f0c869;
+        --data-4: #ff9d96;
+        --data-context: #8996a6;
+        --soft-shadow: none;
+        --soft-shadow-raised: 0 8px 28px rgb(0 0 0 / 0.4);
+        --brass-gradient: linear-gradient(90deg, #3b4655, #f0c869, #3b4655);
+        --focus-ring: 0 0 0 3px rgb(255 178 122 / 0.4);
+      }
     }
 
     /* Base reset */
@@ -984,7 +1030,7 @@
     .own-map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-lg); align-items: center; margin: var(--space-lg) 0; }
     .own-map > div:first-child { text-align: right; }
     .own-map p { margin: 0; color: var(--on-surface-variant); }
-    .own-num { font-family: var(--font-headline); font-weight: 700; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 1.6rem; line-height: 1; color: #fff; }
+    .own-num { font-family: var(--font-headline); font-weight: 700; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-size: 1.6rem; line-height: 1; color: var(--background); }
     .own-you { display: flex; align-items: center; gap: var(--space-sm); color: var(--on-surface-variant); font-size: 1.5rem; }
     .own-you .own-num { width: 84px; height: 84px; font-size: 2.6rem; background: var(--on-surface); }
     .own-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-lg); }
