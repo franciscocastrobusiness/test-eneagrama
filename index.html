@@ -637,10 +637,9 @@
       line-height: 1;
     }
     .likert-label {
-      font-size: 0.6875rem;
-      line-height: 1.1;
+      font-size: var(--label-size);
+      line-height: 1.2;
       text-align: center;
-      opacity: 0.9;
     }
 
     /* Triad Bar Chart */
@@ -998,12 +997,9 @@
         padding: var(--space-md);
         gap: var(--space-md);
       }
-      .likert-row {
-        gap: var(--space-xs);
-      }
-      .likert-label {
-        display: none;
-      }
+      .likert-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .likert-btn { flex-direction: row; justify-content: flex-start; gap: var(--space-md); padding: var(--space-xs) var(--space-md); }
+      .likert-label { font-size: 1rem; text-align: left; }
       .add-member-row {
         grid-template-columns: 1fr;
       }
@@ -1258,7 +1254,7 @@
             <ul class="clean-list" style="font-size:var(--label-size); color:var(--on-surface-variant);">
               <li><strong>Observa tu motivación, no solo tu conducta:</strong> dos personas pueden trabajar duro por razones opuestas (el 1 por deber ético, el 3 por reconocimiento, el 6 por previsión).</li>
               <li><strong>La balsa del autoconocimiento:</strong> el eneagrama no busca etiquetarte, sino señalar el mecanismo automático del ego para recuperar libertad interior.</li>
-              <li><strong>Escala 1 a 5:</strong> 1 = Nada en mí · 2 = Rara vez · 3 = A veces · 4 = Frecuente · 5 = Muy propio de mí.</li>
+              <li><strong>Escala 1 a 5:</strong> 1 = No, nunca · 2 = Casi nunca · 3 = A veces · 4 = Casi siempre · 5 = Sí, siempre.</li>
             </ul>
           </div>
         </aside>
@@ -1895,11 +1891,11 @@
     ];
 
     const LIKERT_LABELS = [
-      { val: 1, text: `Nada` },
-      { val: 2, text: `Poco` },
+      { val: 1, text: `No, nunca` },
+      { val: 2, text: `Casi nunca` },
       { val: 3, text: `A veces` },
-      { val: 4, text: `Mucho` },
-      { val: 5, text: `Siempre` }
+      { val: 4, text: `Casi siempre` },
+      { val: 5, text: `Sí, siempre` }
     ];
 
     /* =========================================================================
@@ -3238,7 +3234,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
               <div class="question-card ${cur ? `is-answered` : ``}">
                 <div class="question-meta">
                   <span class="label-caps">Pregunta ${idx + 1} de 9</span>
-                  <span class="label-caps">${cur ? `Respondida (${cur}/5)` : `Pendiente`}</span>
+                  <span class="label-caps">${cur ? `Respondida` : `Pendiente`}</span>
                 </div>
                 <p class="question-text">${q.text}</p>
                 <div class="likert-row" role="group" aria-label="Escala de identificación para pregunta ${idx + 1}">
@@ -3315,7 +3311,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
               <div class="question-card ${cur ? `is-answered` : ``}">
                 <div class="question-meta">
                   <span class="label-caps">Reactivo ${globalNum} de 27</span>
-                  <span class="label-caps">${cur ? `Respondido (${cur}/5)` : `Pendiente`}</span>
+                  <span class="label-caps">${cur ? `Respondido` : `Pendiente`}</span>
                 </div>
                 <p class="question-text">${q.text}</p>
                 <div class="likert-row" role="group" aria-label="Escala de identificación para reactivo ${globalNum}">

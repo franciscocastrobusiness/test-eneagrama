@@ -627,10 +627,9 @@
       line-height: 1;
     }
     .likert-label {
-      font-size: 0.6875rem;
-      line-height: 1.1;
+      font-size: var(--label-size);
+      line-height: 1.2;
       text-align: center;
-      opacity: 0.9;
     }
 
     /* Triad Bar Chart */
@@ -988,12 +987,9 @@
         padding: var(--space-md);
         gap: var(--space-md);
       }
-      .likert-row {
-        gap: var(--space-xs);
-      }
-      .likert-label {
-        display: none;
-      }
+      .likert-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .likert-btn { flex-direction: row; justify-content: flex-start; gap: var(--space-md); padding: var(--space-xs) var(--space-md); }
+      .likert-label { font-size: 1rem; text-align: left; }
       .add-member-row {
         grid-template-columns: 1fr;
       }
@@ -1248,7 +1244,7 @@
             <ul class="clean-list" style="font-size:var(--label-size); color:var(--on-surface-variant);">
               <li><strong>Look at your motivation, not just your behavior:</strong> two people can work hard for opposite reasons (the 1 out of ethical duty, the 3 for recognition, the 6 to be prepared).</li>
               <li><strong>The raft of self-knowledge:</strong> the Enneagram is not meant to label you, but to point out the ego's automatic mechanism so you can regain inner freedom.</li>
-              <li><strong>Scale from 1 to 5:</strong> 1 = Not like me at all · 2 = Rarely · 3 = Sometimes · 4 = Often · 5 = Very much like me.</li>
+              <li><strong>Scale from 1 to 5:</strong> 1 = No, never · 2 = Almost never · 3 = Sometimes · 4 = Almost always · 5 = Yes, always.</li>
             </ul>
           </div>
         </aside>
@@ -1885,11 +1881,11 @@
     ];
 
     const LIKERT_LABELS = [
-      { val: 1, text: `Not at all` },
-      { val: 2, text: `A little` },
+      { val: 1, text: `No, never` },
+      { val: 2, text: `Almost never` },
       { val: 3, text: `Sometimes` },
-      { val: 4, text: `A lot` },
-      { val: 5, text: `Always` }
+      { val: 4, text: `Almost always` },
+      { val: 5, text: `Yes, always` }
     ];
 
     /* =========================================================================
@@ -3228,7 +3224,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
               <div class="question-card ${cur ? `is-answered` : ``}">
                 <div class="question-meta">
                   <span class="label-caps">Question ${idx + 1} of 9</span>
-                  <span class="label-caps">${cur ? `Answered (${cur}/5)` : `Pending`}</span>
+                  <span class="label-caps">${cur ? `Answered` : `Pending`}</span>
                 </div>
                 <p class="question-text">${q.text}</p>
                 <div class="likert-row" role="group" aria-label="Rating scale for question ${idx + 1}">
@@ -3305,7 +3301,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
               <div class="question-card ${cur ? `is-answered` : ``}">
                 <div class="question-meta">
                   <span class="label-caps">Question ${globalNum} of 27</span>
-                  <span class="label-caps">${cur ? `Answered (${cur}/5)` : `Pending`}</span>
+                  <span class="label-caps">${cur ? `Answered` : `Pending`}</span>
                 </div>
                 <p class="question-text">${q.text}</p>
                 <div class="likert-row" role="group" aria-label="Rating scale for question ${globalNum}">
