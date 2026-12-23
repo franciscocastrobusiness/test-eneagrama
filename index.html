@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="terracotta">
+  <meta name="design-style" content="azul">
   <title>TEST_ENEAGRAMA — Tu diagnóstico personal del Eneagrama</title>
   <meta name="description" content="Responde 36 preguntas y descubre tu eneatipo, tus fortalezas y tu desafío de crecimiento.">
   <meta property="og:type" content="website">
@@ -17,55 +17,55 @@
     :root {
       color-scheme: light dark;
 
-      /* Page and surfaces — Terracotta (Sunlit Plaster and Courtyard Shade) */
-      --background: #f9f3eb;
-      --surface-container-low: #f3e9dc;
-      --surface-container: #ede0d0;
-      --surface-container-high: #e4d4c0;
+      /* Page and surfaces — blanco y azul */
+      --background: #ffffff;
+      --surface-container-low: #f3f6fb;
+      --surface-container: #e6edf7;
+      --surface-container-high: #d3dff0;
 
       /* Ink */
-      --on-surface: #261b15;
-      --on-surface-variant: #57483f;
+      --on-surface: #0f1b2d;
+      --on-surface-variant: #35445a;
 
       /* Borders */
-      --outline: #9e8a78;
-      --outline-variant: #dfd0be;
-      --primary-border: #c98a6b;
-      --tertiary-border: #b5d6c9;
-      --secondary-border: #d8c094;
-      --btn-secondary-border: #c4b29e;
+      --outline: #6b7c93;
+      --outline-variant: #c3cfdf;
+      --primary-border: #7ea2d6;
+      --tertiary-border: #86c5b5;
+      --secondary-border: #d9bd7a;
+      --btn-secondary-border: #8296b0;
 
       /* Accents */
-      --primary: #b84a24;
+      --primary: #1550b0;
       --on-primary: #ffffff;
-      --primary-container: #f7ebe0;
-      --on-primary-container: #7d2e12;
-      --primary-soft: #f2ddd2;
+      --primary-container: #e8f0fd;
+      --on-primary-container: #0d3a85;
+      --primary-soft: #d5e4fb;
 
-      --secondary: #8f6524;
-      --secondary-container: #f5ebd6;
-      --on-secondary-container: #5c3f11;
+      --secondary: #7a5200;
+      --secondary-container: #fdf3da;
+      --on-secondary-container: #553900;
 
-      --tertiary: #1d6356;
-      --tertiary-container: #e1efe9;
-      --on-tertiary-container: #13473d;
+      --tertiary: #0b6352;
+      --tertiary-container: #e0f3ee;
+      --on-tertiary-container: #08463a;
 
-      --error: #b82929;
+      --error: #b3201f;
       --on-error: #ffffff;
-      --error-container: #fbe8e8;
-      --on-error-container: #7d1b1b;
+      --error-container: #fdeaea;
+      --on-error-container: #7a1414;
 
       /* Semantic */
-      --positive: #1d6356;
-      --warning: #8f6524;
-      --focus: #b84a24;
+      --positive: #0b6352;
+      --warning: #7a5200;
+      --focus: #1550b0;
 
       /* Data series */
-      --data-1: #b84a24;
-      --data-2: #1d6356;
-      --data-3: #b5893e;
-      --data-4: #8c3838;
-      --data-context: #a39384;
+      --data-1: #1550b0;
+      --data-2: #0b6352;
+      --data-3: #a87400;
+      --data-4: #a02c2c;
+      --data-context: #7b8ba0;
 
       /* Offline-safe serif & humanist sans stack */
       --font-headline: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
@@ -73,12 +73,12 @@
       --font-label: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 
       /* Type scale — Focused Tool */
-      --display-size: clamp(2rem, 1.5rem + 1.8vw, 2.85rem);
+      --display-size: clamp(1.7rem, min(0.6rem + 6vw, 1.5rem + 1.8vw), 2.85rem);
       --headline-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
       --subhead-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-      --kicker-size: 0.6875rem;
+      --body-size: 1.0625rem;
+      --label-size: 0.875rem;
+      --kicker-size: 0.8125rem;
 
       /* Spacing scale (4pt base) */
       --space-2xs: 0.125rem;
@@ -97,11 +97,11 @@
       --rounded-full: 9999px;
 
       /* Style effects */
-      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
-      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --soft-shadow: 0 4px 18px rgb(15 27 45 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(15 27 45 / 0.07);
       --warm-hairline: 1px solid var(--outline-variant);
-      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
-      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
+      --brass-gradient: linear-gradient(90deg, #c3cfdf, #a87400, #c3cfdf);
+      --focus-ring: 0 0 0 3px rgb(21 80 176 / 0.28);
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -577,6 +577,7 @@
       gap: var(--space-sm);
       margin-bottom: var(--space-xs);
     }
+    .question-meta .label-caps { letter-spacing: 0.05em; }
     .question-text {
       font-weight: 500;
       color: var(--on-surface);
