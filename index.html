@@ -1040,7 +1040,7 @@
     <header class="hero-block">
       <div class="kicker-row">
         <span>Psicología del Carácter · Autoconocimiento Aplicado</span>
-        <span>100% Offline · Sin Registro</span>
+        <span>Gratis · Sin Registro</span>
       </div>
       <h1 class="title">TEST_<em>ENEAGRAMA</em>: tu diagnóstico personal</h1>
       <p class="hero-lead">
@@ -1245,12 +1245,12 @@
         <div class="panel" id="own-opinion">
           <h3 id="opinion-title">¿Te gustó?</h3>
           <div class="opinion-options" role="group" aria-labelledby="opinion-title">
-            <a class="btn btn-secondary" data-opinion="Sí">Sí</a>
-            <a class="btn btn-secondary" data-opinion="Más o menos">Más o menos</a>
-            <a class="btn btn-secondary" data-opinion="No">No</a>
-            <a class="btn btn-secondary" data-opinion="Puro humo">Puro humo</a>
+            <button type="button" class="btn btn-secondary" data-opinion="Si" onclick="sendOpinion(this)">Sí</button>
+            <button type="button" class="btn btn-secondary" data-opinion="Más o menos" onclick="sendOpinion(this)">Más o menos</button>
+            <button type="button" class="btn btn-secondary" data-opinion="No" onclick="sendOpinion(this)">No</button>
+            <button type="button" class="btn btn-secondary" data-opinion="Puro humo" onclick="sendOpinion(this)">Puro humo</button>
           </div>
-          <p style="margin:var(--space-md) 0 0;" id="opinion-msg" role="status">Al tocar una respuesta se abre tu correo con ella escrita. Solo falta que pulses «Enviar».</p>
+          <p style="margin:var(--space-md) 0 0;" id="opinion-msg" role="status">Al tocar una opción se envían solo tu respuesta y la fecha. No se envían tu nombre, tu correo ni tu resultado.</p>
         </div>
         <div class="panel-highlight" id="own-contact">
           <h3>¿Te interesa saber más?</h3>
@@ -1475,7 +1475,7 @@
 
     <footer class="footer-note">
       <span>Síntesis basada en la tradición Gurdjieff – Ichazo – Naranjo y desarrollos de Helen Palmer, Riso &amp; Hudson y Borja Vilaseca.</span>
-      <span>Herramienta educativa y de autoconocimiento · Ejecución 100% local sin conexión.</span>
+      <span>Herramienta educativa y de autoconocimiento · Tus respuestas y tu resultado se quedan en este dispositivo. Solo se envía tu opinión, si tocas una opción en «¿Te gustó?».</span>
       <span id="footer-contact">¿Te interesa? Escribe a <a data-contact-link data-contact-text></a></span>
     </footer>
   </main>
@@ -2113,6 +2113,10 @@
     const PUBLIC_URL_FIJA = ``;
     const PUBLIC_URL = PUBLIC_URL_FIJA || (location.protocol === `https:` && !/claude|localhost/.test(location.hostname) ? (location.origin + location.pathname).replace(/index\.html$/, ``).replace(/\/$/, ``) : ``);
     // Correo de contacto, visible para cualquiera que abra el test. Vacío = se oculta la invitación a escribir.
+    // Formulario de Google que recibe «¿Te gustó?»: dirección terminada en /formResponse y campo entry.NNN. Vacío, la pregunta no se muestra.
+    // Cada data-opinion debe coincidir letra por letra con una opción del formulario (ahí «Si» va sin tilde), o Google la rechaza.
+    const OPINION_FORM = `https://docs.google.com/forms/d/e/1FAIpQLScL_DaCFSqcvvCdhgppGCEJLkoNmdlBVqTtM_Sw-ONn3hO3zg/formResponse`;
+    const OPINION_FIELD = `entry.1500100945`;
     const CONTACT_EMAIL = `francisco.castro.cursos@gmail.com`;
     const PERSONAL = {
       1: { fort: [`Organización y altos estándares de calidad`, `Ética e integridad`, `Resolución práctica de problemas`], desafio: `Relajar el afán de control y aceptar la imperfección natural.`, consejo: `Hoy, intenta dejar una tarea al 90 % y celebra el resultado sin corregirla.` },
@@ -2254,14 +2258,25 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       drawShareCard();
     }
     function renderContact() {
-      document.getElementById(`own-opinion`).hidden = document.getElementById(`own-contact`).hidden = document.getElementById(`footer-contact`).hidden = !CONTACT_EMAIL;
+      document.getElementById(`own-opinion`).hidden = !OPINION_FORM;
+      document.getElementById(`own-contact`).hidden = document.getElementById(`footer-contact`).hidden = !CONTACT_EMAIL;
       document.querySelectorAll(`[data-contact-text]`).forEach(e => { e.textContent = CONTACT_EMAIL; });
       document.querySelectorAll(`[data-contact-link]`).forEach(e => { e.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Me interesa el test de Eneagrama`)}`; });
-      // Cada respuesta abre el correo de la persona; el test no puede saber si llegó a enviarlo.
-      document.querySelectorAll(`[data-opinion]`).forEach(e => {
-        e.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Test de Eneagrama: ${e.dataset.opinion}`)}&body=${encodeURIComponent(`¿Te gustó el test?: ${e.dataset.opinion}`)}`;
-        e.onclick = () => say(`opinion-msg`, `Pulsa «Enviar» en tu correo para que llegue tu respuesta. Si no se abrió, escribe a ${CONTACT_EMAIL}.`);
-      });
+    }
+    // Envía la opinión al formulario de Google. Google no deja leer su respuesta desde otra página,
+    // así que solo sabemos que salió, no que quedó guardada: el mensaje no debe decir «guardado».
+    async function sendOpinion(btn) {
+      const all = document.querySelectorAll(`[data-opinion]`);
+      all.forEach(b => { b.disabled = true; });
+      say(`opinion-msg`, `Enviando…`);
+      try {
+        await fetch(OPINION_FORM, { method: `POST`, mode: `no-cors`, credentials: `omit`, body: new URLSearchParams({ [OPINION_FIELD]: btn.dataset.opinion }) });
+        btn.setAttribute(`aria-pressed`, `true`);
+        say(`opinion-msg`, `Enviamos tu respuesta: ${btn.textContent}. ¡Gracias!`);
+      } catch (e) {
+        all.forEach(b => { b.disabled = false; });
+        say(`opinion-msg`, `No se pudo enviar. Revisa tu conexión y vuelve a tocar tu respuesta.`);
+      }
     }
     async function copyContact() {
       let ok = false; try { await navigator.clipboard.writeText(CONTACT_EMAIL); ok = true; } catch (e) { /* se avisa abajo */ }
