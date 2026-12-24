@@ -7,7 +7,7 @@ Cada tabla tiene dos listas de pares [español, traducción]:
   data: textos completos entre comillas invertidas (tipos, preguntas, consejos).
   ui:   fragmentos de la interfaz, tal como aparecen en index.html.
 Si un texto español cambió y ya no se encuentra, el programa se detiene y dice cuál es.
-Imágenes: i18n/img-<idioma>.json, con {"stress": {"1": "data:..."}, "growth": {...}, "cover": "data:..."}. Sin ese archivo, la versión sale sin infografías.
+Imágenes: i18n/img-<idioma>.json, con {"stress": {"1": "data:..."}, "growth": {...}, "cover": "data:...", "wings": "data:..."}. Sin ese archivo, la versión sale sin infografías.
 """
 import json, re, sys
 from pathlib import Path
@@ -37,9 +37,10 @@ def build(lang):
         html, n = re.subn(rf'const {const} = \{{.*?\}};', lambda m: f'const {const} = {json.dumps(imgs[key])};', html, count=1)
         assert n == 1, const
 
-    if 'cover' in imgs:
-        html, n = re.subn(r'const MAPA_IMG = ".*?";', lambda m: f'const MAPA_IMG = {json.dumps(imgs["cover"])};', html, count=1)
-        assert n == 1, 'imagen de portada'
+    for const, key in (('MAPA_IMG', 'cover'), ('ALAS_IMG', 'wings')):
+        if key in imgs:
+            html, n = re.subn(rf'const {const} = ".*?";', lambda m: f'const {const} = {json.dumps(imgs[key])};', html, count=1)
+            assert n == 1, const
 
     # La redirección por idioma solo va en la página principal.
     html, n = re.subn(r'  <script>\n    /\* Primera visita.*?</script>\n', '', html, count=1, flags=re.S)

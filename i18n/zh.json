@@ -271,6 +271,15 @@
     ["Di claramente lo que prefieres hacer hoy, en lugar de responder «lo que ustedes quieran».", "今天清楚地说出你更想做什么，而不是回答“随你们”。"]
   ],
   "ui": [
+    [">Tus alas<", ">你的侧翼<"],
+    ["Las alas son los dos números vecinos al tuyo en el círculo. Tu tipo no cambia: toma matices de uno de ellos, o de ambos.", "侧翼是圆圈上与你的数字相邻的两个数字。你的类型不变，只是带上其中一个或两个的色彩。"],
+    ["alt=\"Tipo ${t.num} con sus dos alas, ${left} y ${right}\"", "alt=\"${t.num}号和它的两个侧翼：${left}号与${right}号\""],
+    [">La más cercana según tus respuestas<", ">根据你的答案，更接近这一侧翼<"],
+    ["`Según tus respuestas, las dos están muy parejas.` : `El test sugiere una, pero es solo una orientación.`} ¿Con cuál te identificas más?", "`根据你的答案，两者非常接近。` : `测试会提示其中一个，但仅供参考。`}你更认同哪一个？"],
+    [">Ver las alas de los 9 tipos<", ">查看九种类型的侧翼<"],
+    ["`Las alas de los 9 eneatipos`", "`九种类型的侧翼`"],
+    ["`eneagrama-alas.png`", "`jiuxing-ceyi.png`"],
+    ["Tu resultado completo en un PDF de cuatro páginas, con tus alas y tus dos cartas. No lleva tu nombre.", "四页PDF，包含你的结果、侧翼和两张卡片，不含你的姓名。"],
     [">Tus datos<", ">你的资料<"],
     ["Tus respuestas y tu resultado se guardan solo en este navegador, y también tu nombre y tu cargo si los escribes. Puedes borrarlos cuando quieras.", "你的答案和结果只保存在此浏览器中；如果你填写了姓名和职位，它们也一样。你可以随时删除。"],
     ["Qué se guarda y qué se envía", "保存什么，发送什么"],
@@ -282,7 +291,6 @@
     ["Herramienta educativa y de autoconocimiento. No es un diagnóstico clínico.", "教育与自我认识工具，不是临床诊断。"],
     ["`Listo. Tus datos se borraron de este navegador.` : `No se pudieron borrar. Bórralos desde los ajustes de tu navegador.`", "`完成。你的资料已从此浏览器中删除。` : `无法删除。请在浏览器设置中删除。`"],
     [">Llévate tu informe<", ">带走你的报告<"],
-    ["Tu resultado completo en un PDF de tres páginas, con tus dos cartas. No lleva tu nombre.", "三页PDF，包含你的结果和两张卡片，不含你的姓名。"],
     [">Descargar mi informe (PDF)<", ">下载我的报告 (PDF)<"],
     ["Es un archivo de texto para cargar en TEAM_ENEAGRAMA. Para leer tu resultado, descarga tu informe en PDF.", "这是用于导入 TEAM_ENEAGRAMA 的文本文件。如需阅读结果，请下载PDF报告。"],
     ["`Resultado de autoidentificación para el desarrollo personal. No es un diagnóstico clínico ni debe usarse para evaluar o seleccionar personas.`", "`这是用于个人成长的自我识别结果，不是临床诊断，也不应用于评估或筛选他人。`"],

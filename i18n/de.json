@@ -271,6 +271,15 @@
     ["Di claramente lo que prefieres hacer hoy, en lugar de responder «lo que ustedes quieran».", "Sagen Sie heute klar, was Sie lieber tun möchten, statt mit „wie ihr wollt“ zu antworten."]
   ],
   "ui": [
+    [">Tus alas<", ">Ihre Flügel<"],
+    ["Las alas son los dos números vecinos al tuyo en el círculo. Tu tipo no cambia: toma matices de uno de ellos, o de ambos.", "Die Flügel sind die zwei Zahlen neben Ihrer im Kreis. Ihr Typ bleibt gleich: Er nimmt Nuancen von einer der beiden an oder von beiden."],
+    ["alt=\"Tipo ${t.num} con sus dos alas, ${left} y ${right}\"", "alt=\"Typ ${t.num} mit seinen zwei Flügeln, ${left} und ${right}\""],
+    [">La más cercana según tus respuestas<", ">Nach Ihren Antworten der nähere Flügel<"],
+    ["`Según tus respuestas, las dos están muy parejas.` : `El test sugiere una, pero es solo una orientación.`} ¿Con cuál te identificas más?", "`Nach Ihren Antworten liegen beide fast gleichauf.` : `Der Test schlägt einen vor, aber das ist nur ein Anhaltspunkt.`} Mit welchem identifizieren Sie sich mehr?"],
+    [">Ver las alas de los 9 tipos<", ">Die Flügel der 9 Typen ansehen<"],
+    ["`Las alas de los 9 eneatipos`", "`Die Flügel der 9 Typen`"],
+    ["`eneagrama-alas.png`", "`enneagramm-fluegel.png`"],
+    ["Tu resultado completo en un PDF de cuatro páginas, con tus alas y tus dos cartas. No lleva tu nombre.", "Ihr Ergebnis als vierseitiges PDF mit Ihren Flügeln und Ihren zwei Karten. Ihr Name steht nicht darin."],
     [">Tus datos<", ">Ihre Daten<"],
     ["Tus respuestas y tu resultado se guardan solo en este navegador, y también tu nombre y tu cargo si los escribes. Puedes borrarlos cuando quieras.", "Ihre Antworten und Ihr Ergebnis werden nur in diesem Browser gespeichert, ebenso Ihr Name und Ihre Funktion, falls Sie sie eingeben. Sie können sie jederzeit löschen."],
     ["Qué se guarda y qué se envía", "Was gespeichert und was gesendet wird"],
@@ -282,7 +291,6 @@
     ["Herramienta educativa y de autoconocimiento. No es un diagnóstico clínico.", "Werkzeug zur Bildung und Selbsterkenntnis. Es ist keine klinische Diagnose."],
     ["`Listo. Tus datos se borraron de este navegador.` : `No se pudieron borrar. Bórralos desde los ajustes de tu navegador.`", "`Fertig. Ihre Daten wurden aus diesem Browser gelöscht.` : `Löschen nicht möglich. Löschen Sie die Daten in den Einstellungen Ihres Browsers.`"],
     [">Llévate tu informe<", ">Nehmen Sie Ihren Bericht mit<"],
-    ["Tu resultado completo en un PDF de tres páginas, con tus dos cartas. No lleva tu nombre.", "Ihr Ergebnis als dreiseitiges PDF mit Ihren zwei Karten. Ihr Name steht nicht darin."],
     [">Descargar mi informe (PDF)<", ">Meinen Bericht herunterladen (PDF)<"],
     ["Es un archivo de texto para cargar en TEAM_ENEAGRAMA. Para leer tu resultado, descarga tu informe en PDF.", "Das ist eine Textdatei für TEAM_ENEAGRAMA. Um Ihr Ergebnis zu lesen, laden Sie Ihren PDF-Bericht herunter."],
     ["`Resultado de autoidentificación para el desarrollo personal. No es un diagnóstico clínico ni debe usarse para evaluar o seleccionar personas.`", "`Ergebnis einer Selbsteinschätzung zur persönlichen Entwicklung. Es ist keine klinische Diagnose und darf nicht zur Beurteilung oder Auswahl von Personen verwendet werden.`"],

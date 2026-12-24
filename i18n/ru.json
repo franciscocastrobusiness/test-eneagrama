@@ -271,6 +271,15 @@
     ["Di claramente lo que prefieres hacer hoy, en lugar de responder «lo que ustedes quieran».", "Скажите сегодня ясно, чем Вы предпочли бы заняться, вместо ответа «как хотите»."]
   ],
   "ui": [
+    [">Tus alas<", ">Ваши крылья<"],
+    ["Las alas son los dos números vecinos al tuyo en el círculo. Tu tipo no cambia: toma matices de uno de ellos, o de ambos.", "Крылья — это два числа рядом с Вашим на круге. Ваш тип не меняется: он принимает оттенки одного из них или обоих."],
+    ["alt=\"Tipo ${t.num} con sus dos alas, ${left} y ${right}\"", "alt=\"Тип ${t.num} с двумя крыльями, ${left} и ${right}\""],
+    [">La más cercana según tus respuestas<", ">Ближе всего по Вашим ответам<"],
+    ["`Según tus respuestas, las dos están muy parejas.` : `El test sugiere una, pero es solo una orientación.`} ¿Con cuál te identificas más?", "`По Вашим ответам оба крыла почти равны.` : `Тест предлагает одно из них, но это только ориентир.`} Какое Вам ближе?"],
+    [">Ver las alas de los 9 tipos<", ">Посмотреть крылья всех 9 типов<"],
+    ["`Las alas de los 9 eneatipos`", "`Крылья 9 эннеатипов`"],
+    ["`eneagrama-alas.png`", "`enneagram-wings.png`"],
+    ["Tu resultado completo en un PDF de cuatro páginas, con tus alas y tus dos cartas. No lleva tu nombre.", "Ваш результат в PDF на четырёх страницах, с крыльями и двумя картами. Имени в нём нет."],
     [">Tus datos<", ">Ваши данные<"],
     ["Tus respuestas y tu resultado se guardan solo en este navegador, y también tu nombre y tu cargo si los escribes. Puedes borrarlos cuando quieras.", "Ваши ответы и результат хранятся только в этом браузере, как и имя с должностью, если Вы их укажете. Вы можете удалить их в любой момент."],
     ["Qué se guarda y qué se envía", "Что хранится и что отправляется"],
@@ -282,7 +291,6 @@
     ["Herramienta educativa y de autoconocimiento. No es un diagnóstico clínico.", "Инструмент для обучения и самопознания. Это не клинический диагноз."],
     ["`Listo. Tus datos se borraron de este navegador.` : `No se pudieron borrar. Bórralos desde los ajustes de tu navegador.`", "`Готово. Ваши данные удалены из этого браузера.` : `Не удалось удалить. Удалите данные в настройках браузера.`"],
     [">Llévate tu informe<", ">Сохраните свой отчёт<"],
-    ["Tu resultado completo en un PDF de tres páginas, con tus dos cartas. No lleva tu nombre.", "Ваш результат в PDF на трёх страницах, с двумя Вашими картами. Имени в нём нет."],
     [">Descargar mi informe (PDF)<", ">Скачать мой отчёт (PDF)<"],
     ["Es un archivo de texto para cargar en TEAM_ENEAGRAMA. Para leer tu resultado, descarga tu informe en PDF.", "Это текстовый файл для загрузки в TEAM_ENEAGRAMA. Чтобы прочитать результат, скачайте отчёт в PDF."],
     ["`Resultado de autoidentificación para el desarrollo personal. No es un diagnóstico clínico ni debe usarse para evaluar o seleccionar personas.`", "`Результат самоопределения для личного развития. Это не клинический диагноз, и его нельзя использовать для оценки или отбора людей.`"],

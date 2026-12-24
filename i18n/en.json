@@ -271,6 +271,15 @@
     ["Di claramente lo que prefieres hacer hoy, en lugar de responder «lo que ustedes quieran».", "Say clearly what you would like to do today, instead of answering “whatever you all want”."]
   ],
   "ui": [
+    [">Tus alas<", ">Your wings<"],
+    ["Las alas son los dos números vecinos al tuyo en el círculo. Tu tipo no cambia: toma matices de uno de ellos, o de ambos.", "Wings are the two numbers next to yours on the circle. Your type does not change: it takes on shades of one of them, or of both."],
+    ["alt=\"Tipo ${t.num} con sus dos alas, ${left} y ${right}\"", "alt=\"Type ${t.num} with its two wings, ${left} and ${right}\""],
+    [">La más cercana según tus respuestas<", ">The closest one, based on your answers<"],
+    ["`Según tus respuestas, las dos están muy parejas.` : `El test sugiere una, pero es solo una orientación.`} ¿Con cuál te identificas más?", "`Based on your answers, the two are very even.` : `The test suggests one, but it is only a guide.`} Which one do you identify with more?"],
+    [">Ver las alas de los 9 tipos<", ">See the wings of the 9 types<"],
+    ["`Las alas de los 9 eneatipos`", "`The wings of the 9 types`"],
+    ["`eneagrama-alas.png`", "`enneagram-wings.png`"],
+    ["Tu resultado completo en un PDF de cuatro páginas, con tus alas y tus dos cartas. No lleva tu nombre.", "Your result in a four-page PDF, with your wings and your two cards. It does not include your name."],
     [">Tus datos<", ">Your data<"],
     ["Tus respuestas y tu resultado se guardan solo en este navegador, y también tu nombre y tu cargo si los escribes. Puedes borrarlos cuando quieras.", "Your answers and your result are saved only in this browser, and so are your name and job title if you enter them. You can delete them whenever you like."],
     ["Qué se guarda y qué se envía", "What is saved and what is sent"],
@@ -282,7 +291,6 @@
     ["Herramienta educativa y de autoconocimiento. No es un diagnóstico clínico.", "Educational self-knowledge tool. It is not a clinical diagnosis."],
     ["`Listo. Tus datos se borraron de este navegador.` : `No se pudieron borrar. Bórralos desde los ajustes de tu navegador.`", "`Done. Your data was deleted from this browser.` : `The data could not be deleted. Delete it from your browser settings.`"],
     [">Llévate tu informe<", ">Take your report with you<"],
-    ["Tu resultado completo en un PDF de tres páginas, con tus dos cartas. No lleva tu nombre.", "Your result in a three-page PDF, with your two cards. It does not include your name."],
     [">Descargar mi informe (PDF)<", ">Download my report (PDF)<"],
     ["Es un archivo de texto para cargar en TEAM_ENEAGRAMA. Para leer tu resultado, descarga tu informe en PDF.", "This is a text file to load into TEAM_ENEAGRAMA. To read your result, download your PDF report."],
     ["`Resultado de autoidentificación para el desarrollo personal. No es un diagnóstico clínico ni debe usarse para evaluar o seleccionar personas.`", "`Self-identification result for personal development. It is not a clinical diagnosis and must not be used to evaluate or select people.`"],
