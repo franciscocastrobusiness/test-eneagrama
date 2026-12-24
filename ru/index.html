@@ -1051,6 +1051,14 @@
     .own-card img { display: block; width: 100%; height: auto; aspect-ratio: 1500 / 844; border-radius: var(--rounded); }
     .own-card p { margin: 0; font-weight: 600; }
     .own-card .btn { margin-top: auto; }
+    .own-route { display: grid; gap: 2px; font-weight: 600; line-height: 1.3; }
+    .own-route > span { display: flex; align-items: center; gap: var(--space-sm); }
+    .own-route > [aria-hidden] { width: 40px; justify-content: center; }
+    .own-route .own-num { flex: none; width: 40px; height: 40px; font-size: 1.3rem; background: var(--on-surface); }
+    .own-route > :last-child .own-num { background: var(--side); }
+    .own-more { padding: var(--space-xs) 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; cursor: pointer; }
+    #phase-title, #phase2-block-head { outline: none; scroll-margin-top: var(--space-lg); }
+    #phase-title { scroll-margin-top: 80px; }
     .own-jump { background: #fdf7ef; color: var(--own); margin-top: var(--space-md); }
     #map-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--background); color: var(--on-surface); }
     #map-dialog[open] { display: flex; flex-direction: column; }
@@ -1179,7 +1187,7 @@
           <div class="phase-header">
             <div>
               <span class="badge-terracotta" id="phase-badge">Фаза 1 из 2 · Определение триады</span>
-              <h2 class="section-title" id="phase-title">Из какого центра Вы воспринимаете реальность?</h2>
+              <h2 class="section-title" tabindex="-1" id="phase-title">Из какого центра Вы воспринимаете реальность?</h2>
               <p id="phase-desc" style="margin:0; color:var(--on-surface-variant);">
                 Отвечайте так, как Вы обычно реагируете во взрослой жизни, а не только в какой-то один день.
               </p>
@@ -1207,7 +1215,7 @@
           <!-- Phase 2 Container -->
           <div id="phase-2-container" style="display:none;">
             <div class="panel-emerald" id="phase-2-triad-banner" style="margin-bottom:var(--space-lg);"></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div id="phase2-block-head" tabindex="-1" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
               <span class="label-caps" id="phase2-block-indicator">Блок 1 из 3 · Вопросы о ядре и защите</span>
               <div style="display:flex; gap:var(--space-xs);">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="setPhase2Page(0)" id="p2-btn-0">1–9</button>
@@ -1215,6 +1223,7 @@
                 <button type="button" class="btn btn-secondary btn-sm" onclick="setPhase2Page(2)" id="p2-btn-2">19–27</button>
               </div>
             </div>
+            <p id="phase2-kept" hidden style="margin:0 0 var(--space-md);">Новые вопросы. Ваши предыдущие ответы сохранились: их можно посмотреть кнопкой «Предыдущий блок».</p>
             <div id="phase-2-questions" class="question-list"></div>
           </div>
 
@@ -1231,7 +1240,7 @@
 
         <!-- Right Sidebar: Live Triad Meter & Methodology -->
         <aside style="display:grid; gap:var(--space-lg);">
-          <div class="panel">
+          <div class="panel" id="live-triad-panel" hidden>
             <span class="label-caps">Результат онлайн · Фаза 1</span>
             <h3 class="subhead" style="margin-top:var(--space-xs); margin-bottom:var(--space-md);">Баланс 3 центров</h3>
             <div class="triad-bars" id="live-triad-bars">
@@ -1248,7 +1257,6 @@
                 <div class="bar-track"><div class="bar-fill triad-mental" id="triad-bar-mental" style="width:0%;"></div></div>
               </div>
             </div>
-            <div id="triad-tie-box" style="margin-top:var(--space-md); display:none;"></div>
           </div>
 
           <div class="panel-band">
@@ -2294,8 +2302,8 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       const t = ENNEATYPES[res.mainType], p = PERSONAL[t.num], w = t.wings[res.wingNum], s = ENNEATYPES[t.stressArrow], g = ENNEATYPES[t.growthArrow];
       const ow = t.wings[Object.keys(t.wings).map(Number).find(x => x !== res.wingNum)], alt = ENNEATYPES[res.runnerUp];
       const cards = [
-        [`descentramiento`, DESCENTRAMIENTO_IMG, `is-dark`, `Ваша тёмная сторона`, `В стрессе Вы движетесь от ${t.num} к ${s.num}.`],
-        [`integracion`, INTEGRACION_IMG, `is-light`, `Ваша светлая сторона`, `В росте Вы движетесь от ${t.num} к ${g.num}.`]
+        [`descentramiento`, DESCENTRAMIENTO_IMG, `is-dark`, `Ваша тёмная сторона`, `В стрессе Вы часто проявляете трудную сторону типа ${s.num} (${s.name}).`, s],
+        [`integracion`, INTEGRACION_IMG, `is-light`, `Ваша светлая сторона`, `В росте Вы обретаете лучшее от типа ${g.num} (${g.name}).`, g]
       ].filter(([, src]) => src[t.num]);
       const head = document.getElementById(`own-head`); head.style.setProperty(`--own`, TRIAD_INK[t.triad]);
       head.innerHTML = `
@@ -2311,12 +2319,16 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       const cardsBox = document.getElementById(`own-cards`); cardsBox.hidden = !cards.length;
       cardsBox.innerHTML = `
         <h3>Две Ваши карты: тёмная сторона и светлая сторона</h3>
-        <p class="own-cards-lead">Это карты числа ${t.num}. Нажмите на карту, чтобы увеличить её, или скачайте, чтобы сохранить.</p>
+        <p class="own-cards-lead">Каждое число — один из 9 эннеатипов. Ваш — ${t.num}, ${t.name}. Карты показывают, на какой другой тип Вы становитесь похожи в стрессе, а на какой — в росте. Нажмите на карту, чтобы увеличить её.</p>
         <div class="own-maps">
-          ${cards.map(([k, src, cls, label, move]) => `<div class="own-card ${cls}">
+          ${cards.map(([k, src, cls, label, move, to]) => `<div class="own-card ${cls}">
             <span class="own-side">${label}</span>
             <button type="button" class="own-zoom" onclick="openMap('${k}', ${t.num})"><img src="${src[t.num]}" alt="${mapAlt(k, t.num)}"></button>
+            <div class="own-route">
+              <span><b class="own-num">${t.num}</b>Вы: ${t.name}</span><span aria-hidden="true">↓</span><span><b class="own-num">${to.num}</b>${to.name}</span>
+            </div>
             <p>${move}</p>
+            <button type="button" class="own-more" onclick="inspectTypeInResults(${to.num}); window.scrollTo(0, 0)">Какой он, тип ${to.num}?</button>
             <button type="button" class="btn btn-secondary" onclick="downloadMap('${k}', ${t.num}, 'cards-msg')" aria-label="Скачать карту: ${label}">Скачать карту</button>
           </div>`).join(``)}
         </div>
@@ -2394,7 +2406,6 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       phase2Page: 0,
       phase1Answers: {},
       phase2Answers: {},
-      triadTieOverride: null,
       typeTieOverride: null,
       diagnosedResult: null,
       inspectedType: 6,
@@ -2613,12 +2624,11 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
         .map(k => ({ triad: k, score: sums[k], pct: pcts[k] }))
         .sort((a, b) => b.score - a.score);
 
-      const hasTie = answered === PHASE1_QUESTIONS.length && (ranked[0].score - ranked[1].score <= 1);
-      const dominant = appState.triadTieOverride && answered === PHASE1_QUESTIONS.length
-        ? appState.triadTieOverride
-        : ranked[0].triad;
+      const dominant = ranked[0].triad;
+      // Centros a un punto o menos del primero: cuentan como empate.
+      const leaders = ranked.filter(x => ranked[0].score - x.score <= 1).map(x => x.triad);
 
-      return { sums, pcts, ranked, answered, hasTie, dominant };
+      return { sums, pcts, ranked, answered, leaders, dominant };
     }
 
     function computePhase2Result() {
@@ -2646,7 +2656,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       // Triad alignment subtle refinement (+1.5 pts max when Phase 1 is complete and aligns)
       const adjusted = {};
       for (let i = 1; i <= 9; i++) {
-        const triadBonus = p1.answered === PHASE1_QUESTIONS.length && ENNEATYPES[i].triad === p1.dominant ? 1.5 : 0;
+        const triadBonus = p1.answered === PHASE1_QUESTIONS.length && p1.leaders.includes(ENNEATYPES[i].triad) ? 1.5 : 0;
         adjusted[i] = centered[i] + triadBonus;
       }
 
@@ -2691,7 +2701,6 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
 
     function selectPhase1Answer(qid, val) {
       appState.phase1Answers[qid] = val;
-      appState.triadTieOverride = null;
       persistState();
       renderDiagnosticView();
       renderTopHud();
@@ -2700,13 +2709,6 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
     function selectPhase2Answer(qid, val) {
       appState.phase2Answers[qid] = val;
       appState.typeTieOverride = null;
-      persistState();
-      renderDiagnosticView();
-      renderTopHud();
-    }
-
-    function resolveTriadTie(triadId) {
-      appState.triadTieOverride = triadId;
       persistState();
       renderDiagnosticView();
       renderTopHud();
@@ -2722,18 +2724,28 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       renderTopHud();
     }
 
+    // Lleva al inicio de las preguntas; sin esto, quien toca «Siguiente bloque» queda abajo y cree que perdió sus respuestas.
+    function goToQuestions(id) {
+      const el = document.getElementById(id), calm = matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: calm ? `auto` : `smooth`, block: `start` });
+    }
+
     function toggleDiagPhase(phaseNum) {
       appState.diagPhase = phaseNum;
       const fb = document.getElementById(`diag-inline-feedback`);
       if (fb) fb.style.display = `none`;
       persistState();
       renderDiagnosticView();
+      goToQuestions(`phase-title`);
     }
 
     function setPhase2Page(pageIdx) {
       appState.phase2Page = pageIdx;
+      const fb = document.getElementById(`diag-inline-feedback`);
+      if (fb) fb.style.display = `none`;
       persistState();
       renderDiagnosticView();
+      goToQuestions(`phase2-block-head`);
     }
 
     function advanceToPhase2() {
@@ -2753,7 +2765,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       persistState();
       renderDiagnosticView();
       renderTopHud();
-      window.scrollTo({ top: 0, behavior: `smooth` });
+      goToQuestions(`phase-title`);
     }
 
     function finalizeDiagnostic() {
@@ -2797,7 +2809,6 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       btn.textContent = `Сбросить ответы`;
       appState.phase1Answers = {};
       appState.phase2Answers = {};
-      appState.triadTieOverride = null;
       appState.typeTieOverride = null;
       appState.diagnosedResult = null;
       appState.diagPhase = 1;
@@ -3134,9 +3145,9 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
         if (p1.answered === 0) {
           hudTriad.textContent = `Ожидается`;
           hudTriadSub.textContent = `9 вопросов о триаде`;
-        } else if (p1.answered < PHASE1_QUESTIONS.length) {
+        } else if (p1.answered < PHASE1_QUESTIONS.length || !appState.diagnosedResult) {
           hudTriad.textContent = `${p1.answered}/9`;
-          hudTriadSub.textContent = `В процессе · ${TRIADS[p1.dominant].name.split(`(`)[0].trim()}`;
+          hudTriadSub.textContent = `Результат Вы увидите в конце`;
         } else {
           hudTriad.textContent = TRIADS[p1.dominant].name.split(`(`)[0].trim();
           hudTriadSub.textContent = `${p1.pcts[p1.dominant]}% преобладания`;
@@ -3195,33 +3206,14 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       const p1 = computePhase1Scores();
       const p2 = computePhase2Result();
 
-      // Update live triad sidebar
+      // El balance de la fase 1 solo se muestra con el test terminado: verlo antes influye en las respuestas de la fase 2.
+      document.getElementById(`live-triad-panel`).hidden = !appState.diagnosedResult;
       [`instintivo`, `emocional`, `mental`].forEach(k => {
         const pctEl = document.getElementById(`triad-pct-${k}`);
         const barEl = document.getElementById(`triad-bar-${k}`);
         if (pctEl) pctEl.textContent = `${p1.pcts[k]}%`;
         if (barEl) barEl.style.width = `${p1.pcts[k]}%`;
       });
-
-      const tieBox = document.getElementById(`triad-tie-box`);
-      if (tieBox) {
-        if (p1.hasTie) {
-          const topA = p1.ranked[0].triad;
-          const topB = p1.ranked[1].triad;
-          tieBox.style.display = `block`;
-          tieBox.innerHTML = `
-            <div class="inline-warning" style="display:grid; gap:var(--space-xs);">
-              <span>Равный результат в фазе 1. Какая глубинная эмоция важнее в Вашей жизни?</span>
-              <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
-                <button type="button" class="btn btn-sm ${p1.dominant === topA ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topA}')">${TRIADS[topA].coreEmotion.split(` и `)[0].trim()} (${TRIADS[topA].name.split(`(`)[0].trim()})</button>
-                <button type="button" class="btn btn-sm ${p1.dominant === topB ? `btn-primary` : `btn-secondary`}" onclick="resolveTriadTie('${topB}')">${TRIADS[topB].coreEmotion.split(` и `)[0].trim()} (${TRIADS[topB].name.split(`(`)[0].trim()})</button>
-              </div>
-            </div>
-          `;
-        } else {
-          tieBox.style.display = `none`;
-        }
-      }
 
       const p1Wrap = document.getElementById(`phase-1-container`);
       const p2Wrap = document.getElementById(`phase-2-container`);
@@ -3301,12 +3293,8 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
 
         const banner = document.getElementById(`phase-2-triad-banner`);
         if (banner) {
-          const domT = TRIADS[p1.dominant];
           banner.innerHTML = p1.answered === PHASE1_QUESTIONS.length
-            ? `<div style="display:grid; gap:var(--space-xs);">
-                 <span class="label-caps" style="color:var(--on-tertiary-container);">Результат фазы 1 · Определён центр: ${domT.name}</span>
-                 <p style="margin:0; font-size:var(--label-size);">${domT.summary} Вторая фаза сравнивает 9 эннеатипов, чтобы подтвердить Ваш точный тип (и понять, относитесь ли Вы к группе ${domT.types.join(`-`)} или к соседней).</p>
-               </div>`
+            ? `<p style="margin:0;"><strong>Фаза 1 завершена.</strong> Продолжайте отвечать на вопросы: все результаты Вы увидите в конце.</p>`
             : `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
                  <span style="font-size:var(--label-size);">Вы ещё не завершили фазу 1. Можно сразу ответить на эту фазу или ненадолго вернуться и определить свою триаду.</span>
                  <button type="button" class="btn btn-secondary btn-sm" onclick="toggleDiagPhase(1)">Завершить фазу 1</button>
@@ -3325,6 +3313,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
           ];
           blockInd.textContent = blockNames[page];
         }
+        document.getElementById(`phase2-kept`).hidden = page === 0;
         [0, 1, 2].forEach(i => {
           const pb = document.getElementById(`p2-btn-${i}`);
           if (pb) pb.className = `btn btn-sm ${page === i ? `btn-primary` : `btn-secondary`}`;
