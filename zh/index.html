@@ -196,6 +196,7 @@
       max-width: 1220px;
       margin: 0 auto;
       overflow: hidden;
+      overflow: clip;
     }
     .page-grid * { min-width: 0; }
 
@@ -206,7 +207,7 @@
     .link-btn { min-height: 44px; padding: var(--space-sm) 0; border: 0; background: none; color: var(--primary); font-weight: 600; text-align: start; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
     .link-btn[hidden] { display: none; }
     .link-btn.is-active { color: var(--on-surface); text-decoration: none; }
-    body[data-view="diagnostic"] .topbar, body[data-view="diagnostic"] .footer-note { display: none; }
+    body[data-view="consent"] .topnav, body[data-view="consent"] .footer-note, body[data-view="consent"] .my-data, body[data-view="diagnostic"] .topbar, body[data-view="diagnostic"] .footer-note, body[data-view="diagnostic"] .my-data { display: none; }
 
     /* Portada */
     .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--space-xl); max-width: 1160px; width: 100%; margin: 0 auto; padding-block: var(--space-xl); }
@@ -218,7 +219,18 @@
     .cover-figure { margin: 0; }
     .cover-figure .own-zoom { margin: 0; }
     .cover-figure figcaption { display: none; color: var(--on-surface-variant); font-size: var(--label-size); }
-    #view-home .privacy { max-width: 1160px; width: 100%; margin: 0 auto; }
+
+    /* Consentimiento */
+    body[data-view="consent"] .lang-switch { margin-inline-start: auto; }
+    .consent { width: 100%; max-width: 640px; margin: 0 auto; }
+    .consent h1 { font-family: var(--font-headline); font-weight: 600; font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem); line-height: 1.1; margin: 0 0 var(--space-md); outline: none; }
+    .consent p { margin: 0 0 var(--space-md); }
+    .consent ul { margin: 0 0 var(--space-lg); padding-inline-start: 1.2em; display: grid; gap: var(--space-sm); }
+    /* Los botones quedan siempre a la vista, aunque el texto no quepa entero en el celular. */
+    .consent-actions { position: sticky; bottom: 0; display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-md) 0; background: var(--background); }
+    .consent-actions .btn { flex: 1; }
+    .consent .consent-contact { margin: 0; color: var(--on-surface-variant); font-size: var(--label-size); }
+    .consent-contact a { color: var(--primary); font-weight: 600; overflow-wrap: anywhere; }
 
     /* Una pregunta por pantalla */
     .quiz { width: 100%; max-width: 640px; margin: 0 auto; }
@@ -821,6 +833,8 @@
     .own-next { margin-top: var(--space-xl); }
     .own-next p { margin: 0 0 var(--space-sm); font-size: 1.125rem; max-width: 68ch; }
     .own-next p:last-child { margin: 0; }
+    .own-report { margin-top: var(--space-xl); }
+    .own-report p { margin: 0 0 var(--space-md); }
     .own-share { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--space-lg) var(--space-xl); align-items: center; }
     /* Teléfonos bajos: el botón de empezar tiene que verse sin bajar. */
     @media (max-width: 640px) and (max-height: 620px) { .cover .cover-figure { order: 1; } }
@@ -860,9 +874,14 @@
     .contact-address { margin: 0 0 var(--space-md); font-size: clamp(0.8125rem, 4.1vw, 1.3125rem); font-weight: 700; overflow-wrap: anywhere; }
     #footer-contact a { color: var(--primary); font-weight: 600; overflow-wrap: anywhere; }
     a.btn { text-decoration: none; text-align: center; justify-content: center; }
-    .privacy { margin-top: var(--space-md); }
-    .privacy summary { cursor: pointer; font-weight: 600; padding: var(--space-sm) 0; }
-    .privacy p { margin: 0 0 var(--space-sm); max-width: 70ch; }
+    .my-data { border-top: 1px solid var(--outline-variant); padding-top: var(--space-lg); margin-top: var(--space-md); }
+    .my-data h2 { font-family: var(--font-headline); font-weight: 600; font-size: var(--headline-size); line-height: 1.2; margin: 0 0 var(--space-sm); }
+    .my-data p, .my-data li { max-width: 70ch; }
+    .my-data p { margin: 0 0 var(--space-md); }
+    .my-data ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-sm); }
+    .my-data summary { min-height: 44px; padding: var(--space-sm) 0; font-weight: 600; cursor: pointer; }
+    #wipe-msg { margin: var(--space-md) 0 0; font-weight: 600; color: var(--tertiary); outline: none; }
+    #wipe-msg:empty { display: none; }
     .btn[hidden] { display: none; }
     @media (max-width: 640px) {
       .own-head { padding: var(--space-lg); text-align: center; }
@@ -929,13 +948,26 @@
           <figcaption>点击图片可放大</figcaption>
         </figure>
       </div>
-      <details class="privacy">
-        <summary>你的资料只保存在此浏览器中</summary>
-        <p>测试会在这里保存你的答案和结果，以免关闭页面后丢失。它不会把这些资料发送给任何人。只有当你自己下载、分享或发送时，资料才会离开浏览器。</p>
-        <p>如果你是通过网页打开本测试，托管服务可能会记录访问的技术数据，例如你的IP地址。如果你使用的是共用设备，请在结束时删除你的资料。</p>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-wipe" onclick="wipeData(this)">删除我的资料</button>
-        <span id="wipe-msg" role="status"></span>
-      </details>
+    </section>
+
+    <!-- CONSENTIMIENTO: se pide una vez, antes de la primera pregunta -->
+    <section id="view-consent" class="view-section" aria-labelledby="consent-title">
+      <div class="consent">
+        <h1 id="consent-title" tabindex="-1">开始之前</h1>
+        <p>为了显示你的结果，测试需要使用你的答案。如果你同意：</p>
+        <ul>
+          <li>你的答案和结果只保存在此浏览器中；如果你填写了姓名和职位，它们也一样。</li>
+          <li>测试不会把它们发送给任何人。只有当你自己下载、分享或发送时，它们才会离开这里。</li>
+          <li>如果你在最后回答“你喜欢吗？”，该回答和日期会发送到谷歌表单，不含你的姓名。</li>
+          <li>托管页面的服务，以及你发送意见时的谷歌，可能会记录技术数据，例如你的IP地址。</li>
+          <li>你可以随时通过首页和结果页底部的“删除我的资料”撤回同意。</li>
+        </ul>
+        <p class="consent-contact">对你的资料有疑问？请写信至 <a data-contact-link data-contact-text></a></p>
+        <div class="consent-actions">
+          <button type="button" class="btn btn-primary btn-cta" id="btn-consent" onclick="acceptConsent()">同意</button>
+          <button type="button" class="link-btn" onclick="switchView('home')">暂不</button>
+        </div>
+      </div>
     </section>
 
     <!-- PREGUNTAS: una por pantalla -->
@@ -1124,17 +1156,6 @@
         <div class="panel" id="result-score-chart"></div>
       </div>
 
-      <!-- Actions Bar -->
-      <div class="panel-band" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md);">
-        <div>
-          <strong id="results-cta-text">保存这份画像</strong>
-          <div style="font-size:var(--label-size); color:var(--on-surface-variant);">下载文字摘要，随时重温。</div>
-        </div>
-        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" onclick="exportDiagnosisSummary()">下载摘要 (.txt)</button>
-          <button type="button" class="btn btn-primary" onclick="sendActiveTypeToCompatibility()">Analizar en Equipos y Parejas</button>
-        </div>
-      </div>
       </div>
     </section>
 
@@ -1252,9 +1273,26 @@
     <section class="panel" id="team-lab" style="margin-top:var(--space-lg);" aria-label="Laboratorio visual del equipo"></section>
     </section>
 
+    <section class="my-data" id="my-data" aria-labelledby="my-data-title">
+      <h2 id="my-data-title">你的资料</h2>
+      <p>你的答案和结果只保存在此浏览器中；如果你填写了姓名和职位，它们也一样。你可以随时删除。</p>
+      <button type="button" class="btn btn-secondary" id="btn-wipe" onclick="wipeData(this)">删除我的资料</button>
+      <p id="wipe-msg" role="status" tabindex="-1"></p>
+      <details>
+        <summary>保存什么，发送什么</summary>
+        <ul>
+          <li>“删除我的资料”会从此浏览器中删除你的姓名、职位、答案、结果、所选语言和同意记录。删除后无法恢复。</li>
+          <li>测试不会发送你的答案或结果。只有当你自己下载、分享或发送画像时，它们才会离开这里。</li>
+          <li>此按钮不会删除你已下载或发送的文件。请在保存的位置删除，或请收到文件的人删除。</li>
+          <li>如果你回答“你喜欢吗？”，只有该回答和日期会发送到谷歌表单。由于其中没有你的姓名，之后无法辨认哪一条是你的，因此无法单独删除。</li>
+          <li>托管此页面的服务，以及你发送意见时的谷歌，可能会记录访问的技术数据，例如你的IP地址。</li>
+        </ul>
+      </details>
+    </section>
+
     <footer class="footer-note">
       <span>本内容综合了葛吉夫（Gurdjieff）– 伊察索（Ichazo）– 纳兰霍（Naranjo）的传统，以及 Helen Palmer、Riso &amp; Hudson 和 Borja Vilaseca 的发展。</span>
-      <span>教育与自我认识工具 · 你的答案和结果保留在此设备上。只有当你在“你喜欢吗？”中点击选项时，才会发送你的意见。</span>
+      <span>教育与自我认识工具，不是临床诊断。</span>
       <span id="footer-contact">有兴趣？请来信：<a data-contact-link data-contact-text></a></span>
     </footer>
   </main>
@@ -1887,7 +1925,7 @@
       if (!appState.diagnosedResult) { el.innerHTML = ``; return; }
       const ok = one(appState.profileName) && one(appState.profileRole);
       el.innerHTML = `
-        ${ok ? `<div class="own-actions">${canShareFile(profileShareFile()) ? `<button type="button" class="btn btn-primary" onclick="shareProfile()">发送我的画像</button>` : ``}<button type="button" class="btn btn-secondary" onclick="downloadProfileMD()">下载我的画像 (.md)</button></div><p class="own-msg" id="team-msg" role="status"></p>` : `<div class="inline-warning">请填写姓名和职位，才能发送你的画像。</div>`}`;
+        ${ok ? `<div class="own-actions">${canShareFile(profileShareFile()) ? `<button type="button" class="btn btn-primary" onclick="shareProfile()">发送我的画像</button>` : ``}<button type="button" class="btn btn-secondary" onclick="downloadProfileMD()">下载我的画像 (.md)</button></div><p style="margin:var(--space-sm) 0 0;">这是用于导入 TEAM_ENEAGRAMA 的文本文件。如需阅读结果，请下载PDF报告。</p><p class="own-msg" id="team-msg" role="status"></p>` : `<div class="inline-warning">请填写姓名和职位，才能发送你的画像。</div>`}`;
     }
 
     /* ===== Resultado personal ===== */
@@ -1999,6 +2037,102 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
     async function downloadCard() { const f = await cardFile(); say(`share-msg`, await saveFile(f, f.name) ? `图片已准备好，请在下载文件夹中查看。` : NO_SAVE); }
     async function shareCard() { await shareFile(await cardFile(), shareText(), `share-msg`); }
 
+    /* ----- Informe en PDF: tres páginas A4 dibujadas como imagen, para que se vean igual en cualquier idioma y equipo ----- */
+    const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+    async function emblemImage(t, main, soft) {
+      const svg = getTypeEmblemSVG(t.num).replace(`<svg `, `<svg xmlns="http://www.w3.org/2000/svg" `).replace(/width="76" height="76"/, `width="600" height="600"`).replace(/var\(--on-surface\)/g, soft).replace(/var\(--[a-z-]+\)/g, main);
+      return loadImg(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+    }
+    // Los títulos y textos se toman de la pantalla: el informe dice siempre lo mismo que el resultado.
+    async function reportPages() {
+      const res = appState.diagnosedResult, t = ENNEATYPES[res.mainType], css = getComputedStyle(document.documentElement);
+      const head = css.getPropertyValue(`--font-headline`), body = css.getPropertyValue(`--font-body`);
+      const W = 1240, H = 1754, M = 90, TW = W - 2 * M, INK = `#0f1b2d`, SOFT = `#35445a`, own = TRIAD_INK[t.triad], cream = `#fdf7ef`;
+      const all = sel => [...document.querySelectorAll(`#own-result ${sel}`)].map(e => e.textContent.trim().replace(/\s+/g, ` `));
+      const page = () => {
+        const cv = document.createElement(`canvas`); cv.width = W * 4 / 3; cv.height = H * 4 / 3;
+        const c = cv.getContext(`2d`); c.scale(4 / 3, 4 / 3); c.fillStyle = `#fff`; c.fillRect(0, 0, W, H);
+        const put = (text, x, y, font, color, lh, maxW = TW) => { c.font = font; c.fillStyle = color; wrapText(c, text, maxW).forEach(l => { c.fillText(l, x, y); y += lh; }); return y; };
+        return { cv, c, put };
+      };
+      const foot = p => {
+        p.put(`这是用于个人成长的自我识别结果，不是临床诊断，也不应用于评估或筛选他人。`, M, H - 92, `400 20px ${body}`, SOFT, 28);
+        if (PUBLIC_URL) p.put(PUBLIC_URL.replace(/^https?:\/\//, ``), M, H - 34, `600 20px ${body}`, `#1550b0`, 28);
+      };
+      const h2 = `600 44px ${head}`, h3 = `700 28px ${body}`, tx = `400 28px ${body}`;
+
+      // 1. Quién eres
+      const a = page(), intro = all(`.own-head > div:last-child > p`), quick = document.querySelectorAll(`#own-quick > div`);
+      const lines = intro.slice(2), emblem = await emblemImage(t, cream, `#ecd9c4`);
+      a.c.fillStyle = own; a.c.fillRect(0, 0, W, 520);
+      if (emblem) a.c.drawImage(emblem, M - 20, 110, 300, 300);
+      let y = a.put(intro[0], 420, 135, `700 26px ${body}`, `#ecd9c4`, 36, W - 420 - M);
+      y = a.put(intro[1], 420, y + 14, `400 32px ${body}`, cream, 42, W - 420 - M);
+      y = a.put(t.name, 420, y + 56, `600 88px ${head}`, cream, 88, W - 420 - M);
+      a.put(lines[0], 420, y - 10, `400 28px ${body}`, cream, 40, W - 420 - M);
+      y = a.put(quick[0].querySelector(`h3`).textContent, M, 625, h2, INK, 56);
+      all(`.own-strengths li`).forEach(f => { a.c.fillStyle = own; a.c.beginPath(); a.c.arc(M + 9, y + 7, 9, 0, 7); a.c.fill(); y = a.put(f, M + 40, y + 17, tx, INK, 40, TW - 40); });
+      y = a.put(quick[1].querySelector(`h3`).textContent, M, y + 70, h2, INK, 56);
+      const labels = quick[1].querySelectorAll(`h4`), says = quick[1].querySelectorAll(`p`);
+      labels.forEach((l, i) => { y = a.put(l.textContent, M, y + 14, h3, INK, 42); y = a.put(says[i].textContent, M, y, tx, SOFT, 40) + 10; });
+      const next = document.querySelector(`.own-next`), steps = all(`.own-next p`);
+      a.c.fillStyle = `#e8f0fd`; const top = y + 30; a.c.fillRect(M, top, TW, H - 140 - top);
+      y = a.put(next.querySelector(`h3`).textContent, M + 40, top + 68, h2, INK, 56, TW - 80);
+      steps.forEach(x => { y = a.put(x, M + 40, y, tx, INK, 40, TW - 80) + 14; });
+      foot(a);
+
+      // 2 y 3. Una página por carta
+      const pages = [a];
+      for (const [i, card] of [...document.querySelectorAll(`#own-cards .own-card`)].entries()) {
+        const img = await loadImg(card.querySelector(`img`).src), side = card.classList.contains(`is-light`) ? `#0b6352` : `#b3201f`, title = card.querySelector(`h3`);
+        const nums = [...title.querySelectorAll(`.own-num`)].map(n => n.textContent), light = side === `#0b6352`;
+        // Si los textos son largos, la carta se achica hasta que todo cabe en la página.
+        const draw = cardW => {
+          const p = page();
+          p.c.fillStyle = side; p.c.fillRect(0, 0, W, 24);
+          let q = p.put(title.firstChild.textContent.trim(), M, 150, `600 72px ${head}`, side, 78);
+          q = p.put(`${nums[0]} · ${t.name}   →   ${nums[1]} · ${ENNEATYPES[nums[1]].name}`, M, q, `700 30px ${body}`, INK, 50);
+          q = p.put(card.querySelector(`p`).textContent, M, q + 24, `400 32px ${body}`, INK, 48);
+          if (img) { const h = cardW * img.naturalHeight / img.naturalWidth; p.c.drawImage(img, (W - cardW) / 2, q + 10, cardW, h); q += h + 90; }
+          q = p.put(light ? `你的美德` : `你常见的陷阱`, M, q, h2, INK, 54);
+          q = p.put(light ? t.virtue : t.passion, M, q, tx, SOFT, 40);
+          if (light) {
+            q = p.put(`练习建议`, M, q + 50, h2, INK, 54);
+            t.advice.forEach((x, k) => { p.put(`${k + 1}.`, M, q, h3, side, 40); q = p.put(x, M + 44, q, tx, INK, 40, TW - 44) + 8; });
+          }
+          foot(p); return [p, q];
+        };
+        let cardW = 1140, [p, end] = draw(cardW);
+        while (end > H - 130 && cardW > 700) { cardW -= 40; [p, end] = draw(cardW); }
+        pages.push(p);
+      }
+      return pages.map(p => p.cv);
+    }
+    // PDF mínimo: una imagen JPEG por página A4.
+    async function pdfFromCanvases(list) {
+      const enc = new TextEncoder(), parts = [], at = []; let size = 0;
+      const add = x => { const b = typeof x === `string` ? enc.encode(x) : x; parts.push(b); size += b.length; };
+      const obj = (n, ...body) => { at[n] = size; add(`${n} 0 obj\n`); body.forEach(add); add(`\nendobj\n`); };
+      add(`%PDF-1.4\n`);
+      obj(1, `<< /Type /Catalog /Pages 2 0 R >>`);
+      obj(2, `<< /Type /Pages /Count ${list.length} /Kids [${list.map((_, i) => `${3 + i * 3} 0 R`).join(` `)}] >>`);
+      for (const [i, cv] of list.entries()) {
+        const jpg = new Uint8Array(await (await new Promise(r => cv.toBlob(r, `image/jpeg`, 0.88))).arrayBuffer()), n = 3 + i * 3, draw = `q 595 0 0 842 0 0 cm /I Do Q`;
+        obj(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I ${n + 1} 0 R >> >> /Contents ${n + 2} 0 R >>`);
+        obj(n + 1, `<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`, jpg, `\nendstream`);
+        obj(n + 2, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+      }
+      const xref = size, count = at.length;
+      add(`xref\n0 ${count}\n0000000000 65535 f \n${at.slice(1).map(o => `${String(o).padStart(10, `0`)} 00000 n \n`).join(``)}trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+      return new Blob(parts, { type: `application/pdf` });
+    }
+    async function downloadReport(btn) {
+      btn.disabled = true; say(`report-msg`, `正在生成你的报告…`);
+      let ok = false;
+      try { ok = await saveFile(await pdfFromCanvases(await reportPages()), `jiuxing-baogao-${appState.diagnosedResult.mainType}.pdf`); } catch (e) { /* se avisa abajo */ }
+      btn.disabled = false; say(`report-msg`, ok ? `报告已准备好，请在下载文件夹中查看。` : NO_SAVE);
+    }
+
     function renderOwnResult(visible) {
       const own = document.getElementById(`own-result`), full = document.getElementById(`full-report`), res = appState.diagnosedResult;
       own.hidden = !visible; full.hidden = visible && !fullReportOpen;
@@ -2047,6 +2181,12 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
           <h3>你的下一步</h3>
           <p>${p.desafio}</p>
           <p><strong>今日练习：</strong> ${p.consejo}</p>
+        </div>
+        <div class="own-report">
+          <h3>带走你的报告</h3>
+          <p>三页PDF，包含你的结果和两张卡片，不含你的姓名。</p>
+          <button type="button" class="btn btn-primary" onclick="downloadReport(this)">下载我的报告 (PDF)</button>
+          <p class="own-msg" id="report-msg" role="status"></p>
         </div>`;
       document.getElementById(`btn-share-card`).hidden = !canShareFile(new File([new Blob([`x`])], `x.png`, { type: `image/png` }));
       say(`share-msg`, ``);
@@ -2105,6 +2245,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
 
     const DEFAULT_STATE = {
       activeView: `home`,
+      consentAt: null,
       profileName: ``,
       profileRole: ``,
       quizIndex: 0,
@@ -2169,7 +2310,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       }
 
       // Al volver a abrir la página, quien dejó el test a medias llega a la portada, con el botón para continuar.
-      if (appState.activeView === `diagnostic` || (appState.activeView === `results` && !appState.diagnosedResult)) appState.activeView = `home`;
+      if ([`consent`, `diagnostic`].includes(appState.activeView) || (appState.activeView === `results` && !appState.diagnosedResult)) appState.activeView = `home`;
       document.getElementById(`lang-switch`).hidden = !PUBLIC_URL;
       document.getElementById(`cover-map`).src = MAPA_IMG;
       renderContact();
@@ -2415,7 +2556,16 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       if (appState.diagnosedResult) return goToOwnResult();
       const next = quizPending();
       if (next < 0) return finalizeDiagnostic();
+      if (!appState.consentAt) {
+        switchView(`consent`);
+        return document.getElementById(`consent-title`).focus({ preventScroll: true });
+      }
       switchView(`diagnostic`); goToQuestion(next);
+    }
+    // La aceptación queda guardada con su fecha en este navegador; «Borrar mis datos» la retira.
+    function acceptConsent() {
+      appState.consentAt = new Date().toISOString();
+      startTest();
     }
     function goToQuestion(i) {
       appState.quizIndex = i; persistState(); renderDiagnosticView(); window.scrollTo(0, 0);
@@ -2458,7 +2608,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       window.scrollTo(0, 0);
     }
 
-    // Borra las respuestas y vuelve a la primera pregunta. Pide confirmar con un segundo toque.
+    // Borra respuestas, resultado, nombre y cargo, y vuelve a la primera pregunta. Pide confirmar con un segundo toque.
     function handleResetDiagnostic(btn) {
       if (btn.dataset.armed !== `true`) {
         btn.dataset.armed = `true`; btn.dataset.label = btn.textContent;
@@ -2467,23 +2617,27 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
         return;
       }
       btn.dataset.armed = `false`; btn.textContent = btn.dataset.label;
-      Object.assign(appState, { phase1Answers: {}, phase2Answers: {}, typeTieOverride: null, diagnosedResult: null });
+      Object.assign(appState, { phase1Answers: {}, phase2Answers: {}, typeTieOverride: null, diagnosedResult: null, profileName: ``, profileRole: `` });
       fullReportOpen = false;
       renderAll(); startTest();
     }
 
-    // Borra de este navegador nombre, cargo, respuestas y resultado. Pide confirmar con un segundo toque.
+    // Borra de este navegador todo lo que guarda el test, incluido el idioma. Pide confirmar con un segundo toque.
     function wipeData(btn) {
       if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`; btn.textContent = `再次点击即可全部删除`;
+        btn.dataset.armed = `true`; btn.textContent = `再次点击即可全部删除`; say(`wipe-msg`, ``);
         setTimeout(() => { btn.dataset.armed = `false`; btn.textContent = `删除我的资料`; }, 3500);
         return;
       }
       btn.dataset.armed = `false`; btn.textContent = `删除我的资料`;
-      appState = JSON.parse(JSON.stringify(DEFAULT_STATE)); fullReportOpen = false;
-      persistState(); let ok = true; try { localStorage.removeItem(LS_KEY); ok = localStorage.getItem(LS_KEY) === null; } catch (e) { /* nada guardado */ }
       if (document.activeElement) document.activeElement.blur();
-      renderAll(); say(`wipe-msg`, ok ? `资料已从此浏览器中删除。` : `无法删除。请在浏览器设置中删除。`);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE)); fullReportOpen = false;
+      persistState(); renderAll();
+      let ok = true;
+      try { [LS_KEY, LANG_KEY].forEach(k => { localStorage.removeItem(k); ok = ok && localStorage.getItem(k) === null; }); } catch (e) { /* nada guardado */ }
+      say(`wipe-msg`, ok ? `完成。你的资料已从此浏览器中删除。` : `无法删除。请在浏览器设置中删除。`);
+      const msg = document.getElementById(`wipe-msg`);
+      msg.focus({ preventScroll: true }); msg.scrollIntoView({ block: `center` });
     }
 
     function loadSampleProfile(targetNum) {
@@ -2547,40 +2701,6 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
       persistState();
       renderAll();
       window.scrollTo({ top: 0, behavior: `smooth` });
-    }
-
-    function exportDiagnosisSummary() {
-      const activeNum = appState.inspectedType;
-      const t = ENNEATYPES[activeNum];
-      const wingLabel = appState.diagnosedResult && appState.diagnosedResult.mainType === activeNum
-        ? `${activeNum}w${appState.diagnosedResult.wingNum} (${t.wings[appState.diagnosedResult.wingNum].label})`
-        : `自由探索`;
-      const content = [
-        `九型人格画像`,
-        `==========================================`,
-        `类型：${t.num} — ${t.name} (${t.altName})`,
-        `中心 / 三元组： ${TRIADS[t.triad].name}`,
-        `可能的侧翼：${wingLabel}`,
-        ``,
-        `基本恐惧： ${t.basicFear}`,
-        `核心动机： ${t.coreMotivation}`,
-        `神经质的激情： ${t.passion}`,
-        `美德 / 健康状态： ${t.virtue}`,
-        ``,
-        `压力箭头 (→ ${t.stressArrow}): ${t.stressDesc}`,
-        `整合箭头 (→ ${t.growthArrow}): ${t.growthDesc}`,
-        ``,
-        `实用建议：`,
-        ...t.advice.map((a, idx) => `${idx + 1}. ${a}`),
-        ``,
-        `注：本摘要在你的设备上离线生成，用于自我认识。`
-      ].join(`\n`);
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
-        window.notebookAppApi.triggerFileDownload({ content, contentType: `text/plain`, encoding: `UTF-8`, filename: `jiuxing-renge-${t.num}.txt` });
-      } else {
-        saveFile(new Blob([content], { type: `text/plain;charset=utf-8` }), `jiuxing-renge-${t.num}.txt`);
-      }
     }
 
     /* =========================================================================
@@ -2784,7 +2904,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
     }
 
     function renderViewsVisibility() {
-      const views = [`home`, `diagnostic`, `results`, `gallery`, `compatibility`];
+      const views = [`home`, `consent`, `diagnostic`, `results`, `gallery`, `compatibility`];
       views.forEach(v => {
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
