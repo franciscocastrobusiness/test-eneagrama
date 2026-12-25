@@ -220,6 +220,21 @@
     .link-btn.is-active { color: var(--on-surface); text-decoration: none; }
     body[data-view="consent"] .topnav, body[data-view="consent"] .footer-note, body[data-view="consent"] .my-data, body[data-view="diagnostic"] .topbar, body[data-view="diagnostic"] .footer-note, body[data-view="diagnostic"] .my-data { display: none; }
 
+    .nav-types { padding-inline: var(--space-md); border: 1.5px solid var(--primary); border-radius: var(--rounded-full); text-decoration: none; }
+    .nav-types.is-active { border-color: var(--outline-variant); }
+
+    /* Los 9 tipos: fichas cortas que abren la descripción completa */
+    .home-types { width: 100%; max-width: 1160px; margin: 0 auto; border-top: 1px solid var(--outline-variant); padding-top: var(--space-lg); }
+    .home-types h2 { font-family: var(--font-headline); font-weight: 600; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.1; margin: 0 0 var(--space-xs); }
+    .home-types p { margin: 0 0 var(--space-md); }
+    .type-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: var(--space-sm); }
+    .type-tile { display: flex; align-items: center; gap: var(--space-md); width: 100%; min-height: 72px; padding: var(--space-sm) var(--space-md); border: 1.5px solid var(--outline-variant); border-radius: var(--rounded-lg); background: var(--background); text-align: start; cursor: pointer; }
+    .type-tile > svg { flex: none; width: 44px; height: 44px; }
+    .type-tile b { display: block; font-size: 1.0625rem; line-height: 1.3; }
+    .type-tile span span { display: block; color: var(--on-surface-variant); font-size: var(--label-size); line-height: 1.35; }
+    .type-tile::after { content: "›"; margin-inline-start: auto; color: var(--primary); font-size: 1.6rem; line-height: 1; }
+    @media (hover: hover) { .type-tile:hover { border-color: var(--primary); background: var(--primary-container); } }
+
     /* Portada */
     .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--space-xl); max-width: 1160px; width: 100%; margin: 0 auto; padding-block: var(--space-xl); }
     .cover h1 { font-family: var(--font-headline); font-weight: 600; font-size: clamp(2.1rem, 0.8rem + 3.9vw, 4.2rem); line-height: 1; letter-spacing: -0.015em; margin: 0 0 var(--space-md); }
@@ -838,6 +853,8 @@
     .own-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-weight: 700; line-height: 1; color: var(--background); background: var(--on-surface); }
     .own-route .own-num:last-child { background: var(--side); }
     .own-card p { max-width: 68ch; margin: 0 0 var(--space-md); font-size: 1.125rem; }
+    .own-other { max-width: 440px; margin-bottom: var(--space-md); }
+    .own-card .own-other p { margin-bottom: var(--space-xs); font-size: 1rem; }
     .own-zoom { display: block; width: 100%; margin-bottom: var(--space-md); padding: 0; border: 0; border-radius: var(--rounded-lg); overflow: hidden; background: none; cursor: zoom-in; }
     .own-zoom img { display: block; width: 100%; height: auto; aspect-ratio: 1500 / 844; }
     .own-jump { min-height: 44px; margin-top: var(--space-sm); padding: var(--space-sm) 0; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
@@ -906,16 +923,18 @@
       .own-head { padding: var(--space-lg); text-align: center; }
       .own-share, .own-cols, .own-wings-grid { grid-template-columns: minmax(0, 1fr); }
       .cover { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding-block: 0; text-align: center; }
-      .cover-figure { order: -1; }
+      .nav-types { padding-inline: 10px; font-size: 0.9375rem; }
+      .topbar .brand { font-size: 1.125rem; }
+      .cover-figure { order: -1; width: 100%; max-width: 42vh; margin-inline: auto; }
       .cover-figure figcaption { display: block; }
-      .cover-lead { font-size: 1.125rem; margin-inline: auto; }
-      /* Con la imagen arriba, el botón va justo bajo el título para que se vea sin bajar. */
+      .cover-lead { font-size: 1.0625rem; line-height: 1.4; max-width: 38ch; margin-inline: auto; }
+      /* Imagen, título, explicación y botón: todo a la vista sin bajar. */
       .cover-text { display: flex; flex-direction: column; }
       .cover-text > * { order: 2; }
-      .cover h1 { order: 0; font-size: 2.3rem; }
+      .cover h1 { order: 0; font-size: 1.85rem; margin-bottom: var(--space-sm); }
       .btn-cta { order: 1; width: 100%; }
       .cover-facts { order: 1; }
-      .cover-text .cover-lead { margin: 0 auto var(--space-sm); }
+      .cover-text .cover-lead { order: 0; margin: 0 auto var(--space-md); }
       .cover-text .link-btn:not([hidden]) { margin: 0 auto; }
       .topbar .lang-switch { width: 100%; display: flex; }
       body:not([data-view="home"]) .topbar .lang-switch, .topbar .lang-switch[hidden] { display: none; }
@@ -946,7 +965,7 @@
       <button type="button" class="brand" onclick="switchView('home')">Test de Eneagrama</button>
       <nav class="topnav" aria-label="Secciones">
         <button type="button" class="link-btn" id="nav-results" onclick="goToOwnResult()" hidden>Mi resultado</button>
-        <button type="button" class="link-btn" id="nav-gallery" onclick="switchView('gallery')">Los 9 tipos</button>
+        <button type="button" class="link-btn nav-types" id="nav-gallery" onclick="switchView('gallery')">Los 9 tipos</button>
       </nav>
       <span class="lang-switch" id="lang-switch" role="group" aria-label="Idioma" hidden><span aria-current="true">ES</span><a href="en/" hreflang="en" lang="en" aria-label="English" onclick="setLang('en')">EN</a><a href="fr/" hreflang="fr" lang="fr" aria-label="Français" onclick="setLang('fr')">FR</a><a href="de/" hreflang="de" lang="de" aria-label="Deutsch" onclick="setLang('de')">DE</a><a href="ru/" hreflang="ru" lang="ru" aria-label="Русский" onclick="setLang('ru')">RU</a><a href="zh/" hreflang="zh" lang="zh" aria-label="中文" onclick="setLang('zh')">中文</a></span>
     </header>
@@ -956,7 +975,7 @@
       <div class="cover">
         <div class="cover-text">
           <h1>¿Qué eneatipo eres?</h1>
-          <p class="cover-lead">Te mueves entre tres números: el tuyo, el que aparece bajo presión y el que alcanzas al crecer. Descubre cuáles son.</p>
+          <p class="cover-lead">El eneagrama describe 9 formas de ser. Este test te dice cuál es la tuya, a cuál te pareces bajo presión y a cuál cuando creces.</p>
           <button type="button" class="btn btn-primary btn-cta" id="btn-start"></button>
           <p class="cover-facts" id="cover-facts"></p>
           <button type="button" class="link-btn" id="btn-restart" onclick="handleResetDiagnostic(this)" hidden>Empezar de nuevo</button>
@@ -967,6 +986,11 @@
           <figcaption>Toca la imagen para verla en grande</figcaption>
         </figure>
       </div>
+      <section class="home-types" id="home-types" aria-labelledby="home-types-title">
+        <h2 id="home-types-title">Conoce los 9 tipos</h2>
+        <p>Cada número es una forma de ser. Toca uno para ver cómo es.</p>
+        <div class="type-tiles" id="home-type-tiles"></div>
+      </section>
     </section>
 
     <!-- CONSENTIMIENTO: se pide una vez, antes de la primera pregunta -->
@@ -2132,7 +2156,7 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
           p.c.fillStyle = side; p.c.fillRect(0, 0, W, 24);
           let q = p.put(title.firstChild.textContent.trim(), M, 150, `600 72px ${head}`, side, 78);
           q = p.put(`${nums[0]} · ${t.name}   →   ${nums[1]} · ${ENNEATYPES[nums[1]].name}`, M, q, `700 30px ${body}`, INK, 50);
-          q = p.put(card.querySelector(`p`).textContent, M, q + 24, `400 32px ${body}`, INK, 48);
+          q = p.put(card.querySelector(`.own-text`).textContent, M, q + 24, `400 32px ${body}`, INK, 48);
           if (img) { const h = cardW * img.naturalHeight / img.naturalWidth; p.c.drawImage(img, (W - cardW) / 2, q + 10, cardW, h); q += h + 90; }
           q = p.put(light ? `Tu virtud` : `Tu trampa habitual`, M, q, h2, INK, 54);
           q = p.put(light ? t.virtue : t.passion, M, q, tx, SOFT, 40);
@@ -2221,15 +2245,15 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
         <button type="button" class="link-btn" onclick="openWingsMap()">Ver las alas de los 9 tipos</button>`;
       document.getElementById(`own-cards`).innerHTML = `
         <h2>Hacia dónde creces</h2>
-        <p class="own-lead">Cada número es uno de los 9 eneatipos. El tuyo es el ${t.num}, ${t.name}. Bajo estrés te pareces a otro tipo, y cuando creces, a otro distinto.</p>
+        <p class="own-lead">Cada número es uno de los 9 tipos. El tuyo es el ${t.num}, ${t.name}. Bajo estrés te pareces al ${s.num}, ${s.name}. Cuando creces, al ${g.num}, ${g.name}.</p>
         ${cards.map(([k, src, cls, label, text, to]) => `<article class="own-card ${cls}">
           <h3>${label} <span class="own-route"><b class="own-num">${t.num}</b><span aria-hidden="true">→</span><b class="own-num">${to.num}</b></span></h3>
-          <p>${text}</p>
+          <div class="own-other"><p>El ${to.num} también es uno de los 9 tipos:</p>${typeTile(to.num)}</div>
+          <p class="own-text">${text}</p>
           <button type="button" class="own-zoom" onclick="openMap('${k}', ${t.num})"><img src="${src[t.num]}" alt="${mapAlt(k, t.num)}"></button>
           <div class="own-actions">
             <button type="button" class="btn btn-primary" onclick="openMap('${k}', ${t.num})" aria-label="Leer la carta en grande: ${label}">Leer la carta en grande</button>
             <button type="button" class="btn btn-secondary" onclick="downloadMap('${k}', ${t.num}, 'cards-msg-${k}')" aria-label="Descargar carta: ${label}">Descargar carta</button>
-            <button type="button" class="link-btn" onclick="inspectTypeInResults(${to.num}); window.scrollTo(0, 0)">¿Cómo es el tipo ${to.num}?</button>
           </div>
           <p class="own-msg" id="cards-msg-${k}" role="status"></p>
         </article>`).join(``)}
@@ -2967,13 +2991,18 @@ const foot = `500 ${story ? 42 : 34}px ${body}`, bottom = H - (story ? 200 : 60)
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
         if (sec) sec.classList.toggle(`is-visible`, appState.activeView === v);
-        if (nav) nav.classList.toggle(`is-active`, appState.activeView === v);
+        if (nav) nav.classList.toggle(`is-active`, appState.activeView === v && v !== `results`);
       });
       document.getElementById(`nav-results`).hidden = !appState.diagnosedResult || (appState.activeView === `results` && appState.inspectedType === appState.diagnosedResult.mainType);
       document.body.dataset.view = appState.activeView;
     }
 
+    // Ficha corta de un tipo: emblema, número, nombre y una línea. Al tocarla se abre su descripción completa.
+    const typeTile = n => `<button type="button" class="type-tile" onclick="openType(${n})">${getTypeEmblemSVG(n)}<span><b>${n} · ${ENNEATYPES[n].name}</b><span>${ENNEATYPES[n].shortTag}</span></span></button>`;
+    function openType(n) { inspectTypeInResults(n); window.scrollTo(0, 0); }
+
     function renderHomeView() {
+      document.getElementById(`home-type-tiles`).innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(typeTile).join(``);
       const done = QUIZ.filter(q => appState[q.bag][q.id]).length, res = appState.diagnosedResult, next = quizPending();
       const cta = document.getElementById(`btn-start`);
       cta.textContent = res ? `Ver mi resultado` : next < 0 ? `Ver mi resultado` : done ? `Continuar el test` : `Empezar el test`;
