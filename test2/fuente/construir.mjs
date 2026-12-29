@@ -1,4 +1,4 @@
-// Arma la app. Uso: node construir.mjs <carpeta de salida>  →  index.html (test) y panel/index.html (panel privado)
+// Arma la app. Uso: node construir.mjs ../sitio  →  index.html (test) y panel/index.html (panel privado)
 import {readFileSync as r,writeFileSync as w,mkdirSync as m} from 'node:fs';import {join} from 'node:path';
 const f=n=>r(new URL(n,import.meta.url),'utf8'),o=process.argv[2];if(!o)throw Error('Falta la carpeta de salida');
 const p=(t,x)=>Object.entries(x).reduce((s,[k,v])=>s.replace(`/*${k}*/`,()=>v),t);

@@ -1,0 +1,12 @@
+{
+  // TEST2_ENEAGRAMA en Cloudflare. No contiene secretos: ALTA_HASH es la huella del código que permite crear paneles.
+  "name": "test2-eneagrama",
+  "main": "test2/servidor/servidor.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "test2/sitio", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "CAJAS", "class_name": "Caja" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Caja"] }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "2201", "simple": { "limit": 60, "period": 60 } }],
+  "vars": { "ALTA_HASH": "-Q0TLdMVLSS2QyHxDVTGfrTkkVoWO-LvWcPnybzAwsY" },
+  "observability": { "enabled": false }
+}
