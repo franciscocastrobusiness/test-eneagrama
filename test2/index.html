@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST2_ENEAGRAMA</title>
+<meta name="claude:search" content="Cuestionario en español sobre la forma de trabajar de una persona: cómo es cuando está bien, cómo reacciona bajo presión y qué le motiva. Al terminar envía sus respuestas cifradas a la persona que le invitó. No muestra resultados.">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#12161c);--soft:light-dark(#eaf1fc,#1d2530);--ink:light-dark(#0f1b2d,#f5f7fa);--mut:light-dark(#46556b,#c0cad6);--line:light-dark(#c3cfdf,#3b4655);--blue:light-dark(#1550b0,#8fb8f7);--onblue:light-dark(#fff,#0c1a30);--band:light-dark(#1550b0,#173f80);--c1:light-dark(#1550b0,#5b93ea);--c2:#d9651b;--warm:light-dark(#fff0e4,#3a271a);--warmink:light-dark(#7d3405,#ffc79c);--ok:light-dark(#0b6352,#6fd6bb);--bad:light-dark(#b3201f,#ff9d96)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(1.8rem,1.2rem + 2.6vw,2.8rem);letter-spacing:-.02em}h2{font-size:clamp(1.35rem,1.15rem + .9vw,1.75rem);letter-spacing:-.01em}h3{font-size:1.08rem}
+p{margin:0;max-width:68ch}ul{margin:0;padding-left:1.2em}li{margin:4px 0}a{color:var(--blue)}
+.band{padding:clamp(22px,4vw,48px) max(16px,4vw)}.in{max-width:1120px;margin:auto}.st>*+*{margin-top:14px}.lg>*+*{margin-top:26px}
+.hero{background:var(--band);color:#fff}.mut{color:var(--mut)}.hero .mut{color:#dbe7fb}.sm{font-size:.9rem}
+button,input,textarea,select{font:inherit;color:inherit}
+.b{min-height:46px;padding:9px 18px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.b:hover{border-color:var(--blue)}.b.p{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.hero .q .b.p{background:#fff;border-color:#fff;color:#103f8c}.hero .st:not(form)>.b:not(.p){background:transparent;color:#fff;border-color:#9dbdf0}.b.t{border-color:transparent;background:none;color:var(--blue);padding-inline:8px}.b.d{color:var(--bad)}.b:disabled{opacity:.5;cursor:default}
+.r{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f{display:block;font-weight:600;margin-bottom:5px}input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--outline,#7b8ba0);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}textarea{min-height:88px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--c1);margin:2px 0 0}.ck{display:flex;gap:12px;align-items:flex-start;min-height:44px}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px}h1:focus,h2:focus{outline:none}
+.brand{font-weight:750;letter-spacing:.01em}.warn{background:var(--warm);color:var(--warmink);padding:14px 16px;border-radius:10px}
+@media(prefers-reduced-motion:no-preference){.fade{animation:f .22s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.q{max-width:640px;margin:auto;width:100%}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c1);border-radius:8px;transition:width .2s}
+.ops{display:grid;gap:9px}.ops button{justify-content:flex-start;gap:12px;min-height:54px;font-weight:500;text-align:left}.ops b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--blue);flex:none}.ops [aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.ops small{display:block;color:var(--mut);font-size:.9rem;font-weight:400}.ops [aria-pressed=true] b{background:var(--blue);color:var(--onblue)}
+.pt{font-size:clamp(1.35rem,1.1rem + 1.6vw,1.8rem);line-height:1.25;min-height:3.8em;display:flex;align-items:center}
+.part{display:inline-block;background:var(--soft);color:var(--blue);font-weight:650;padding:3px 12px;border-radius:20px;font-size:.92rem}.part.x{background:var(--warm);color:var(--warmink)}
+#cod{font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;overflow-wrap:anywhere}
+</style></head><body><main id="app"></main>
+<script>{
+/* Preguntas propias, escritas para el trabajo. Orden: tipo 1 a 9, tres vueltas (A) y dos vueltas (B). */
+const A=[
+'Reviso los detalles hasta que el trabajo queda bien hecho.',
+'Me doy cuenta rápido de cuándo alguien del equipo necesita ayuda.',
+'Me pongo metas claras y disfruto cumplirlas.',
+'Busco darle un sello propio a lo que hago.',
+'Prefiero entender un tema a fondo antes de opinar.',
+'Pienso de antemano en lo que podría salir mal y me preparo.',
+'Se me ocurren ideas nuevas con facilidad.',
+'Cuando nadie decide, tomo el mando.',
+'Ayudo a que las personas se pongan de acuerdo.',
+'Me importa seguir las reglas y hacer lo correcto, aunque nadie mire.',
+'Me gusta que la gente cuente conmigo para lo que necesite.',
+'Me adapto a cada situación para lograr el resultado.',
+'Noto matices y emociones que otras personas pasan por alto.',
+'Trabajo mejor con tiempo a solas para concentrarme.',
+'Hago preguntas hasta tener claro el plan y quién responde por cada cosa.',
+'Me entusiasma empezar proyectos distintos.',
+'Digo lo que pienso de frente, aunque incomode.',
+'Escucho todos los puntos de vista antes de tomar partido.',
+'Veo enseguida lo que se puede mejorar.',
+'Cuido las relaciones tanto como las tareas.',
+'Me gusta que se noten mis resultados.',
+'Necesito que mi trabajo tenga un sentido personal.',
+'Me guío por datos más que por impresiones.',
+'Cumplo con mi equipo y espero lo mismo de los demás.',
+'Mantengo el ánimo alto y busco el lado bueno de los problemas.',
+'Defiendo a mi gente y me hago cargo de los retos difíciles.',
+'Mantengo la calma y un ritmo constante.'];
+const B=[
+'Me vuelvo más exigente y corrijo a los demás.',
+'Hago de más por otros y después me molesta que no lo noten.',
+'Acelero y evito mostrar que algo va mal.',
+'Me tomo las cosas de forma personal y me cambia el ánimo.',
+'Me aíslo y respondo menos.',
+'Desconfío y pido confirmación una y otra vez.',
+'Salto de una tarea a otra y dejo cosas sin terminar.',
+'Subo el tono o impongo mi decisión.',
+'Digo que sí para evitar una discusión, aunque no esté de acuerdo.',
+'Me cuesta delegar porque siento que no lo harán bien.',
+'Me cuesta decir que no, aunque ya no pueda con todo.',
+'Me importa más el resultado que cómo se siente la gente.',
+'Siento que nadie entiende lo que me pasa.',
+'Me guardo la información o el problema en lugar de contarlo.',
+'Imagino el peor escenario y me cuesta decidir.',
+'Hago bromas o cambio de tema cuando la conversación se pone difícil.',
+'Me impaciento con quien va lento o duda.',
+'Dejo para después lo que me incomoda.'];
+/* Motivadores: [nombre, explicación corta] */
+const M=[
+['Aprender','Saber más y resolver cosas nuevas'],
+['Crecer','Avanzar a un puesto con más responsabilidad'],
+['Ganar más','Sueldo, bonos y beneficios'],
+['Reconocimiento','Que se valore y se note lo que hago'],
+['Autonomía','Decidir cómo organizo mi trabajo'],
+['Estabilidad','Reglas claras y un empleo seguro'],
+['Ayudar','Que mi trabajo le sirva a alguien'],
+['Buen ambiente','Llevarme bien con mi equipo'],
+['Influir','Que mis ideas pesen en las decisiones'],
+['Calidad','Hacer las cosas muy bien']];
+
+/* Cifrado de respuestas: ECDH P-256 con clave de un solo uso + AES-GCM. Solo abre quien tiene la clave privada del panel. */
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';for(const x of new Uint8Array(u))s+=String.fromCharCode(x);return btoa(s)};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const url64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),deurl=s=>un64(s.replace(/-/g,'+').replace(/_/g,'/'));
+/* En el código se usa «-» en vez de «/», para que los chats no lo conviertan en enlace ni en cursiva. */
+const cod=u=>'T2:'+b64(u).replace(/\//g,'-').replace(/=+$/,'')+':2T',decod=s=>un64(s.replace(/^T2:|:2T$/g,'').replace(/\s+/g,'').replace(/-/g,'/'));
+const EC={name:'ECDH',namedCurve:'P-256'};
+const llave=(pri,pub,uso)=>crypto.subtle.deriveKey({name:'ECDH',public:pub},pri,{name:'AES-GCM',length:256},false,[uso]);
+async function sellar(pub64,obj){const pub=await crypto.subtle.importKey('raw',deurl(pub64),EC,false,[]),e=await crypto.subtle.generateKey(EC,false,['deriveKey']),iv=crypto.getRandomValues(new Uint8Array(12));
+ const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await llave(e.privateKey,pub,'encrypt'),te.encode(JSON.stringify(obj)))),q=new Uint8Array(await crypto.subtle.exportKey('raw',e.publicKey));
+ const o=new Uint8Array(77+c.length);o.set(q);o.set(iv,65);o.set(c,77);return cod(o)}
+async function abrirCodigo(pri,s){const o=decod(s),pub=await crypto.subtle.importKey('raw',o.slice(0,65),EC,false,[]);
+ return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.slice(65,77)},await llave(pri,pub,'decrypt'),o.slice(77))))}
+
+const FIJA=/*CONFIG*/null,$=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+let C=FIJA;if(!C)try{C=JSON.parse(td.decode(deurl(location.hash.slice(1))))}catch(e){}
+if(C&&!(typeof C.k=='string'&&typeof C.n=='string'))C=null;
+const U=C&&C.u||null,K='test2_'+(C?C.k.slice(1,13)+(U?U.i:''):''),nuevo=()=>({id:U?U.i:url64(crypto.getRandomValues(new Uint8Array(9))),p:'inicio',i:0,a:[],b:[],m:[],l:null,s:null,n:U?.n||'',c:U?.c||'',t:'',ok:false,cod:''});
+let S=nuevo();try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){}
+const g=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const OP=['No, nunca','Casi nunca','A veces','Casi siempre','Sí, siempre'],TOT=A.length+B.length+4;
+const marco=(h,w='')=>`<div class="band fade" style="flex:1;display:grid;align-items:center;width:100%"><div class="q lg ${w}">${h}</div></div>`;
+const barra=n=>`<div class="bar" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(n/TOT*100)}"><i style="width:${n/TOT*100}%"></i></div>`;
+function ir(p,i=0){S.p=p;S.i=i;g();pinta();scrollTo(0,0);app.querySelector('h1,h2')?.focus()}
+const N=()=>esc(C.n);
+function pinta(){
+ if(!C){app.innerHTML=marco(`<div class="st"><p class="brand">TEST2_ENEAGRAMA</p><h1 tabindex="-1">Necesitas una invitación</h1><p>Este test se abre con el enlace que te envía la persona que lo pidió. Pídele el enlace completo y vuelve a abrirlo.</p></div>`);return}
+ app.className=S.p=='inicio'?'hero':'';
+ if(S.p=='inicio'){app.innerHTML=marco(`<div class="st"><p class="brand">TEST2_ENEAGRAMA</p><h1 tabindex="-1">¿Cómo trabajas mejor?</h1><p style="font-size:1.15rem">${N()} te invita a responder un test sobre tu forma de trabajar. Son unos 10 minutos y no hay respuestas buenas ni malas.</p></div>
+ <ul><li>Cómo eres cuando estás bien</li><li>Cómo reaccionas bajo presión</li><li>Qué te motiva</li></ul><div><button class="b p" id="go">Empezar</button></div>`);$('go').onclick=()=>ir('datos')}
+ else if(S.p=='datos'){app.innerHTML=marco(`<h1 tabindex="-1">Antes de empezar</h1><div class="st"><p><b>Quién verá tu informe:</b> solo ${N()}. Tú no verás un resultado al terminar. Si quieres conocerlo, puedes pedírselo.</p><p><b>Para qué se usa:</b> para conversar contigo, trabajar mejor en equipo y armar tu plan de desarrollo. No es un diagnóstico y no debe usarse para contratar, despedir ni sancionar.</p><p><b>Tus respuestas:</b> se cifran en este dispositivo y solo ${N()} puede abrirlas. Participar es voluntario.</p></div>
+ <form id="fo" class="st"><div><label class="f" for="n">Tu nombre</label><input id="n" maxlength="60" autocomplete="name" required value="${esc(S.n)}"></div><div><label class="f" for="c">Tu puesto</label><input id="c" maxlength="60" autocomplete="organization-title" value="${esc(S.c)}"></div>
+ <label class="ck"><input type="checkbox" id="ok" required ${S.ok?'checked':''}><span>Entiendo quién verá mis respuestas y acepto participar.</span></label><div class="r"><button class="b p">Continuar</button><button type="button" class="b t" id="at">Atrás</button></div></form>`);
+  $('at').onclick=()=>ir('inicio');$('fo').onsubmit=e=>{e.preventDefault();const n=$('n').value.trim();if(!n){$('n').focus();return}S.n=n;S.c=$('c').value.trim();S.ok=true;ir('a',Math.min(S.a.length,A.length-1))}}
+ else if(S.p=='a'||S.p=='b'){const X=S.p=='a'?A:B,R=S[S.p],i=S.i,h=(S.p=='a'?0:A.length)+i;
+  app.innerHTML=marco(`<div class="st"><span class="part ${S.p=='b'?'x':''}">${S.p=='a'?'Cuando estás bien':'Cuando tienes mucha presión'}</span>${barra(h)}<p class="mut sm">Pregunta ${h+1} de ${A.length+B.length}</p></div><h2 class="pt" tabindex="-1">${X[i]}</h2><div class="ops" role="group" aria-label="Tu respuesta">${OP.map((t,k)=>`<button class="b" data-v="${k+1}" aria-pressed="${R[i]==k+1}"><b>${k+1}</b>${t}</button>`).join('')}</div><div><button class="b t" id="at">Atrás</button></div>`);
+  let ya=false;app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(ya)return;ya=true;R[i]=+b.dataset.v;app.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b));setTimeout(()=>{if(i+1<X.length)ir(S.p,i+1);else ir(S.p=='a'?'puente':'m')},140)});
+  $('at').onclick=()=>i?ir(S.p,i-1):S.p=='a'?ir('datos'):ir('puente')}
+ else if(S.p=='puente'){app.innerHTML=marco(`<div class="st"><span class="part x">Segunda parte</span>${barra(A.length)}<h1 tabindex="-1">Ahora piensa en un día difícil</h1><p>Hay prisa, algo salió mal o tuviste un roce con alguien. Responde cómo reaccionas de verdad, no cómo te gustaría reaccionar.</p></div><div class="r"><button class="b p" id="go">Continuar</button><button class="b t" id="at">Atrás</button></div>`);$('go').onclick=()=>ir('b',Math.min(S.b.length,B.length-1));$('at').onclick=()=>ir('a',A.length-1)}
+ else if(S.p=='m'){app.innerHTML=marco(`<div class="st"><span class="part">Qué te motiva</span>${barra(A.length+B.length)}<h2 tabindex="-1">Toca las 5 cosas que más te motivan, en orden</h2><p class="mut">Empieza por la más importante. Toca otra vez para quitarla.</p></div><div class="ops" id="ms"></div><div class="r"><button class="b p" id="go">Continuar</button><button class="b t" id="at">Atrás</button></div>`);
+  const d=()=>{$('ms').innerHTML=M.map(([n,t],k)=>{const o=S.m.indexOf(k);return`<button class="b" data-k="${k}" aria-pressed="${o>=0}" ${o<0&&S.m.length>4?'disabled':''}><b>${o<0?'':o+1}</b><span>${n}<small>${t}</small></span></button>`}).join('');$('go').disabled=S.m.length<5;$('ms').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,o=S.m.indexOf(k);o<0?S.m.push(k):S.m.splice(o,1);if(S.m.includes(S.l))S.l=null;g();d();$('ms').querySelector(`[data-k="${k}"]`).focus()})};d();
+  $('go').onclick=()=>ir('l');$('at').onclick=()=>ir('b',B.length-1)}
+ else if(S.p=='l'){app.innerHTML=marco(`<div class="st"><span class="part">Qué te motiva</span>${barra(TOT-3)}<h2 tabindex="-1">De lo que quedó, ¿qué te importa menos hoy?</h2></div><div class="ops">${M.map(([n,t],k)=>S.m.includes(k)?'':`<button class="b" data-k="${k}" aria-pressed="${S.l===k}"><b></b><span>${n}<small>${t}</small></span></button>`).join('')}</div><div><button class="b t" id="at">Atrás</button></div>`);
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.l=+b.dataset.k;ir('hoy')});$('at').onclick=()=>ir('m')}
+ else if(S.p=='hoy'){app.innerHTML=marco(`<div class="st"><span class="part">Para terminar</span>${barra(TOT-1)}<h2 tabindex="-1">¿Cuánta presión tienes en el trabajo estas semanas?</h2></div><div class="ops" id="ps">${['Muy poca','Poca','Normal','Bastante','Demasiada'].map((t,k)=>`<button class="b" data-v="${k+1}" aria-pressed="${S.s==k+1}"><b>${k+1}</b>${t}</button>`).join('')}</div>
+ <div><label class="f" for="t">¿Quieres que ${N()} sepa algo más? (opcional)</label><textarea id="t" maxlength="300">${esc(S.t)}</textarea></div><p id="msg" role="status"></p><div class="r"><button class="b p" id="go">Terminar</button><button class="b t" id="at">Atrás</button></div>`);
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.s=+b.dataset.v;g();app.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+  $('t').oninput=e=>{S.t=e.target.value;g()};$('at').onclick=()=>ir('l');
+  $('go').onclick=async()=>{if(!S.s){$('msg').textContent='Elige primero una opción de presión.';return}
+   if([...Array(A.length).keys()].some(i=>!S.a[i])||[...Array(B.length).keys()].some(i=>!S.b[i])||S.m.length<5||S.l==null){$('msg').textContent='Falta alguna respuesta. Vuelve atrás para completarla.';return}
+   try{const z=new Date();S.cod=await sellar(C.k,{v:1,id:S.id,n:S.n,c:S.c,a:S.a.join(''),b:S.b.join(''),m:S.m,l:S.l,s:S.s,t:S.t.trim(),d:`${z.getFullYear()}-${String(z.getMonth()+1).padStart(2,'0')}-${String(z.getDate()).padStart(2,'0')}`});ir('fin')}
+   catch(e){$('msg').textContent='Este navegador no pudo cifrar tus respuestas. Abre el enlace en Chrome, Safari o Firefox actualizado.'}}}
+ else{const txt=`Hola, ${C.n}. Terminé el test. Estas son mis respuestas cifradas:\n\n${S.cod}`,u=encodeURIComponent(txt);
+  app.innerHTML=marco(`<div class="st"><h1 tabindex="-1">Falta un paso: envíalo</h1><p>Tus respuestas ya están cifradas. Envía el mensaje a ${N()} sin cambiarle nada. Es normal que se vea como letras sin sentido.</p></div>
+ <div class="r">${C.w||!C.e?`<a class="b p" target="_blank" rel="noopener" href="https://wa.me/${(C.w||'').replace(/\D/g,'')}?text=${u}">Enviar por WhatsApp</a>`:''}${C.e?`<a class="b ${C.w?'':'p'}" href="mailto:${encodeURIComponent(C.e)}?subject=${encodeURIComponent('Mi test')}&body=${u}">Enviar por correo</a>`:''}<button class="b" id="cp">Copiar mensaje</button></div><p id="msg" role="status" class="mut">Si un botón no abre, copia el mensaje y pégalo donde le escribes a ${N()}.</p>
+ <div><label class="f" for="cod">Tu mensaje</label><textarea id="cod" readonly>${esc(txt)}</textarea></div><div class="st"><p class="mut sm">Cuando lo hayas enviado, puedes borrar tus respuestas de este dispositivo.</p><div class="r"><button class="b" id="bo">Borrar de este dispositivo</button><button class="b t" id="at">Cambiar algo</button></div></div>`);
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('msg').textContent='Mensaje copiado. Ahora pégalo y envíalo.'}catch(e){$('cod').focus();$('cod').select();$('msg').textContent='Selecciona el texto y cópialo.'}};
+  $('at').onclick=()=>ir('hoy');
+  let c=0;$('bo').onclick=()=>{if(!c++){$('bo').textContent='¿Ya lo enviaste? Toca otra vez para borrar';return}try{localStorage.removeItem(K)}catch(e){}S=nuevo();app.className='';app.innerHTML=marco('<div class="st"><h1 tabindex="-1">Gracias por participar</h1><p>Tus respuestas ya no están en este dispositivo. Puedes cerrar esta página.</p></div>')}}
+}
+pinta()}</script></body></html>
