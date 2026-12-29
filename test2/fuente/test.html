@@ -7,13 +7,14 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}.q{ma
 .ops{display:grid;gap:9px}.ops button{justify-content:flex-start;gap:12px;min-height:54px;font-weight:500;text-align:left}.ops b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--blue);flex:none}.ops [aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
 .ops small{display:block;color:var(--mut);font-size:.9rem;font-weight:400}.ops [aria-pressed=true] b{background:var(--blue);color:var(--onblue)}
 .pt{font-size:clamp(1.35rem,1.1rem + 1.6vw,1.8rem);line-height:1.25;min-height:3.8em;display:flex;align-items:center}
+.ini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px;align-items:center}.q.an{max-width:1040px}.ini .il{max-width:520px}@media(max-width:700px){.ini .il{aspect-ratio:16/10}}
 .part{display:inline-block;background:var(--soft);color:var(--blue);font-weight:650;padding:3px 12px;border-radius:20px;font-size:.92rem}.part.x{background:var(--warm);color:var(--warmink)}
 #cod{font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;overflow-wrap:anywhere}
 </style></head><body><main id="app"></main>
 <script>{
 /*PREGUNTAS*/
 /*CIFRADO*/
-const FIJA=/*CONFIG*/null,$=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const IMG=/*IMG*/,FIJA=/*CONFIG*/null,$=i=>document.getElementById(i),app=$('app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
 let C=FIJA;if(!C)try{C=JSON.parse(td.decode(deurl(location.hash.slice(1))))}catch(e){}
 if(C&&!(typeof C.k=='string'&&typeof C.n=='string'))C=null;
 const U=C&&C.u||null,K='test2_'+(C?C.k.slice(1,13)+(U?U.i:''):''),nuevo=()=>({id:U?U.i:url64(crypto.getRandomValues(new Uint8Array(9))),p:'inicio',i:0,a:[],b:[],m:[],l:null,s:null,n:U?.n||'',c:U?.c||'',t:'',ok:false,cod:''});
@@ -25,12 +26,12 @@ const barra=n=>`<div class="bar" role="progressbar" aria-label="Avance" aria-val
 function ir(p,i=0){S.p=p;S.i=i;g();pinta();scrollTo(0,0);app.querySelector('h1,h2')?.focus()}
 const N=()=>esc(C.n);
 async function enviar(){try{return(await fetch('api/respuesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({b:C.b,i:S.id,c:S.cod}),signal:AbortSignal.timeout(20000)})).ok}catch(e){return false}}
-function gracias(llego){try{localStorage.removeItem(K)}catch(e){}S=nuevo();app.className='';app.innerHTML=marco(`<div class="st"><h1 tabindex="-1">Gracias por participar</h1><p>${llego?`Tus respuestas ya le llegaron a ${N()}. No tienes que enviar nada más.`:''} Tus respuestas ya no están en este dispositivo. Puedes cerrar esta página.</p></div>`);scrollTo(0,0);app.querySelector('h1').focus()}
+function gracias(llego){try{localStorage.removeItem(K)}catch(e){}S=nuevo();app.className='';app.innerHTML=marco(`<img class="il" style="max-width:460px" src="${IMG.gracias}" alt=""><div class="st"><h1 tabindex="-1">Gracias por participar</h1><p>${llego?`Tus respuestas ya le llegaron a ${N()}. No tienes que enviar nada más.`:''} Tus respuestas ya no están en este dispositivo. Puedes cerrar esta página.</p></div>`);scrollTo(0,0);app.querySelector('h1').focus()}
 function pinta(){
  if(!C){app.innerHTML=marco(`<div class="st"><p class="brand">TEST2_ENEAGRAMA</p><h1 tabindex="-1">Necesitas una invitación</h1><p>Este test se abre con el enlace que te envía la persona que lo pidió. Pídele el enlace completo y vuelve a abrirlo.</p></div>`);return}
  app.className=S.p=='inicio'?'hero':'';
- if(S.p=='inicio'){app.innerHTML=marco(`<div class="st"><p class="brand">TEST2_ENEAGRAMA</p><h1 tabindex="-1">¿Cómo trabajas mejor?</h1><p style="font-size:1.15rem">${N()} te invita a responder un test sobre tu forma de trabajar. Son unos 10 minutos y no hay respuestas buenas ni malas.</p></div>
- <ul><li>Cómo eres cuando estás bien</li><li>Cómo reaccionas bajo presión</li><li>Qué te motiva</li></ul><div><button class="b p" id="go">Empezar</button></div>`);$('go').onclick=()=>ir('datos')}
+ if(S.p=='inicio'){app.innerHTML=marco(`<div class="ini"><div class="lg"><div class="st"><p class="brand">TEST2_ENEAGRAMA</p><h1 tabindex="-1">¿Cómo trabajas mejor?</h1><p style="font-size:1.15rem">${N()} te invita a responder un test sobre tu forma de trabajar. Son unos 10 minutos y no hay respuestas buenas ni malas.</p></div>
+ <ul><li>Cómo eres cuando estás bien</li><li>Cómo reaccionas bajo presión</li><li>Qué te motiva</li></ul><div><button class="b p" id="go">Empezar</button></div></div><img class="il" src="${IMG.inicio}" alt=""></div>`,'an');$('go').onclick=()=>ir('datos')}
  else if(S.p=='datos'){app.innerHTML=marco(`<h1 tabindex="-1">Antes de empezar</h1><div class="st"><p><b>Quién verá tu informe:</b> solo ${N()}. Tú no verás un resultado al terminar. Si quieres conocerlo, puedes pedírselo.</p><p><b>Para qué se usa:</b> para conversar contigo, trabajar mejor en equipo y armar tu plan de desarrollo. No es un diagnóstico y no debe usarse para contratar, despedir ni sancionar.</p><p><b>Tus respuestas:</b> se cifran en este dispositivo y solo ${N()} puede abrirlas. Participar es voluntario.</p></div>
  <form id="fo" class="st"><div><label class="f" for="n">Tu nombre</label><input id="n" maxlength="60" autocomplete="name" required value="${esc(S.n)}"></div><div><label class="f" for="c">Tu puesto</label><input id="c" maxlength="60" autocomplete="organization-title" value="${esc(S.c)}"></div>
  <label class="ck"><input type="checkbox" id="ok" required ${S.ok?'checked':''}><span>Entiendo quién verá mis respuestas y acepto participar.</span></label><div class="r"><button class="b p">Continuar</button><button type="button" class="b t" id="at">Atrás</button></div></form>`);

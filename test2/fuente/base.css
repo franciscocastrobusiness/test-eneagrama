@@ -13,5 +13,6 @@ button,input,textarea,select{font:inherit;color:inherit}
 label.f{display:block;font-weight:600;margin-bottom:5px}input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--outline,#7b8ba0);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}textarea{min-height:88px;resize:vertical}
 input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--c1);margin:2px 0 0}.ck{display:flex;gap:12px;align-items:flex-start;min-height:44px}
 :focus-visible{outline:3px solid var(--c2);outline-offset:2px}h1:focus,h2:focus{outline:none}
+.il{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#eaf1fc}
 .brand{font-weight:750;letter-spacing:.01em}.warn{background:var(--warm);color:var(--warmink);padding:14px 16px;border-radius:10px}
 @media(prefers-reduced-motion:no-preference){.fade{animation:f .22s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
